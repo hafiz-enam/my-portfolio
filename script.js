@@ -5,18 +5,6 @@
 //     duration: 2,
 //     ease: "expo.easeinOut"
 // })
-//     .to("#elem", {
-//         height: "100%",
-//         duration: 4,
-//         delay: -1,
-//         ease: "expo.easeinOut"
-//     })
-//     .to("#white", {
-//         height: "100%",
-//         duration: 2,
-//         delay: -1.8,
-//         ease: "expo.easeinOut"
-//     })
 function revealTospan() {
     document.querySelectorAll(".reveal")
         .forEach(function (elem) {

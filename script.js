@@ -6,9 +6,13 @@
 //     ease: "expo.easeinOut"
 // })
 function valueSetters() {
+    // gsap.set("#nav a", { y: "-100%", opacity: 0 });
+    // gsap.set("#home span .child", { y: "200%" });
+    // gsap.set("#home .row img", { opacity: 0 })
     gsap.set("#nav a", { y: "-100%", opacity: 0 });
-    gsap.set("#home span .child", { y: "100%" });
-    gsap.set("#home .row img", { opacity: 0 })
+    gsap.set("#home h1 .child", { y: "200%" });
+    gsap.set("#home h5 .child", { y: "100%" });
+    gsap.set("#home .row img", { opacity: 0 });
 }
 
 function revealTospan() {
@@ -43,16 +47,16 @@ function loaderAnimation() {
 
     tl.from("#loader .child span", {
         x: 80,
-        delay: .5,
-        duration: 1.4,
-        stagger: 0.2,
+        delay: .2,
+        duration: 1.2,
+        stagger: 0.15,
         ease: "power3.inOut",
     })
     tl.to("#loader .parent .child", {
         y: "-100%",
         duration: 0.8,
         ease: "power4.inOut",
-    }, "+=0.5")
+    }, "+=0.2")
         .to("#loader", {
             height: 0,
             duration: 0.5,
@@ -69,7 +73,7 @@ function loaderAnimation() {
             // height: "0%",
             top: 0,
             y: "-100%",
-            duration: 1.4,
+            duration: 1.2,
             delay: -.3,
             ease: Circ.easeinOut,
             onComplete: function () {
@@ -103,33 +107,94 @@ setInterval(updateTime, 1000);
 
 gsap.to(".arrow-icon", {
     y: 10,
-    duration: 1,
+    duration: 2,
     repeat: -1,
     yoyo: true,
     ease: "power1.inOut"
 });
 
+// function animateHomepage() {
+//     var tl = gsap.timeline({
+//         onComplete: function () {
+//             alert("Welcome to My Portfolio!");
+//         }
+//     });
+
+//     tl
+//         .to("#nav a", {
+//             y: 0,
+//             opacity: 1,
+//             stagger: .05,
+//             ease: Expo.easeInOut
+//         })
+//         .to("#home .parent .child", {
+//             y: 0,
+//             stagger: .1,
+//             duration: 2,
+//             ease: Expo.easeInOut
+//         })
+//         .to("#home .row img", {
+//             y: 0,
+//             opacity: 1,
+//             duration: 1.5,
+//             ease: Expo.easeInOut
+//         })
+// }
 function animateHomepage() {
-
-
-    var tl = gsap.timeline();
+    var tl = gsap.timeline({
+    onComplete: function () {
+        alert("Welcome to My Portfolio!");
+    }
+});
 
     tl
     .to("#nav a", {
         y: 0,
         opacity: 1,
         stagger: .05,
-        ease: Expo.easeInOut
+        duration: 1,
+        ease: "power3.out"
     })
-    .to("#nav a", {
+
+    // 1) Creative row
+    .to("#home .row > h1 .child", {
         y: 0,
+        duration: 1.6,
+        ease: "power4.out"
+    }, "-=0.6")
+
+    // chhota text Creative ke sath
+    .to("#home h5 .child", {
+        y: 0,
+        stagger: .08,
+        duration: 1.2,
+        ease: "power3.out"
+    }, "<0.2")
+
+    // 2) Visual Developer row, Creative ke 0.8 sec baad
+    .to("#home .row-inner h1 .child", {
+        y: 0,
+        duration: 1.6,
+        ease: "power4.out"
+    }, "<0.6")
+
+    // arrow Developer ke sath
+    .to("#home .row img", {
         opacity: 1,
-        stagger: .05,
-        ease: Expo.easeInOut
-    })
+        // delay: -.8,
+        duration: 0.8,
+        ease: "power2.out"
+    }, "<0.3")
+
+    .to("#toast", {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: "power2.out"
+    });
 }
 
-valueSetters();
 revealTospan();
+valueSetters();
 loaderAnimation();
 updateTime();

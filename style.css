@@ -109,6 +109,7 @@ body {
 
 .reveal .parent .child {
     display: block;
+    will-change: transform;
 }
 
 .parent .child span {
@@ -175,13 +176,14 @@ body {
 }
 
 .row {
-    margin-top: 7vw;
+    margin-top: 8vw;
     display: flex;
+    align-items: flex-start;
     justify-content: space-between;
     width: 100%;
     color: #333;
     padding: 0 6vw;
-    line-height: 1;
+    line-height: 1.2;
     padding-right: 10vw;
 }
 
@@ -193,7 +195,7 @@ body {
 }
 
 .row .text {
-    margin-top: 1vw;
+    margin-top: -0.4vw;
 }
 
 .row h5 {
@@ -202,9 +204,12 @@ body {
     font-weight: 300;
 }
 
+.row:nth-child(2) {
+    margin-top: 6vw;
+
+}
 .row:nth-child(3) {
     margin-top: -4vw;
-
 }
 
 #home .row h1 {
@@ -214,6 +219,8 @@ body {
     margin: 0;
     padding: 0;
 }
+
+
 
 .green-visual {
     color: #14CF93;

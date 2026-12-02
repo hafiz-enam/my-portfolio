@@ -102,6 +102,10 @@ body {
     display: block;
     overflow: hidden;
 }
+.row h1 .parent {
+    padding: 0.2em 0;
+    margin: -0.2em 0;
+}
 
 .reveal .parent .child {
     display: block;
@@ -183,7 +187,7 @@ body {
 
 .row h1 {
     font-family: "Gilroy", sans-serif;
-    font-size: 12.5vw;
+    font-size: 12vw;
     font-weight: 500;
     letter-spacing: -0.04em;
 }
@@ -193,9 +197,9 @@ body {
 }
 
 .row h5 {
-    opacity: .6;
-    font-size: 10px;
-    font-weight: 600;
+    opacity: 1;
+    font-size: 12px;
+    font-weight: 300;
 }
 
 .row:nth-child(3) {
@@ -213,10 +217,30 @@ body {
 
 .green-visual {
     color: #14CF93;
-    font-family: 'Mazzard', serif;
+    font-family: 'Mazius', serif;
     font-style: italic;
     font-weight: 400;
     font-size: 11vw;
-    margin-right: 2vw;
-    margin-left: 1vw;
+    margin-right: 3vw;
+    margin-left: 2vw;
+}
+
+.row-inner {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.row-inner .arrow-icon {
+    width: 48px;
+    height: 48px;
+    margin-left: -5vw;
+    margin-top: 10vh;
+}
+
+.row-inner h1 {
+    white-space: nowrap;
+    font-size: 12vw;
+    font-weight: 500;
+    padding-left: 4vw;
 }

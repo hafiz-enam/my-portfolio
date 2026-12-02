@@ -5,6 +5,12 @@
 //     duration: 2,
 //     ease: "expo.easeinOut"
 // })
+function valueSetters() {
+    gsap.set("#nav a", { y: "-100%", opacity: 0 });
+    gsap.set("#home span .child", { y: "100%" });
+    gsap.set("#home .row img", { opacity: 0 })
+}
+
 function revealTospan() {
     document.querySelectorAll(".reveal")
         .forEach(function (elem) {
@@ -27,66 +33,73 @@ function revealTospan() {
         });
 }
 
-revealTospan();
 
-gsap.set("#home", { y: "100%" });
 
-let tl = gsap.timeline();
+function loaderAnimation() {
 
-tl.from(".child span", {
-    x: 80,
-    delay: .5,
-    duration: 1.4,
-    stagger: 0.2,
-    ease: "power3.inOut",
-})
-tl.to(".parent .child", {
-    y: "-100%",
-    duration: 0.8,
-    ease: "power4.inOut",
-}, "+=0.5")
-    .to("#loader", {
-        height: 0,
-        duration: 0.5,
-        ease: Circ.easeinOut
+    // gsap.set("#home", { y: "100%" });
+
+    var tl = gsap.timeline();
+
+    tl.from("#loader .child span", {
+        x: 80,
+        delay: .5,
+        duration: 1.4,
+        stagger: 0.2,
+        ease: "power3.inOut",
     })
-    .to("#green", {
-        height: "100%",
-        top: 0,
-        duration: 1,
-        delay: -.8,
-        ease: Circ.easeinOut
-    })
-    .to("#green", {
-        // height: "0%",
-        top: 0,
+    tl.to("#loader .parent .child", {
         y: "-100%",
-        duration: 1.5,
-        delay: -.4,
-        ease: Circ.easeinOut
-    }, "-=0.6")
-    .to("#home", {
-        y: "0%",
-        duration: 1,
-        ease: "power1.inOut",
-    }, "<")
-    .set("body", {
-        overflow: "auto,",
-    })
-
+        duration: 0.8,
+        ease: "power4.inOut",
+    }, "+=0.5")
+        .to("#loader", {
+            height: 0,
+            duration: 0.5,
+            ease: Circ.easeinOut
+        })
+        .to("#green", {
+            height: "100%",
+            top: 0,
+            duration: 1,
+            delay: -.8,
+            ease: Circ.easeinOut
+        })
+        .to("#green", {
+            // height: "0%",
+            top: 0,
+            y: "-100%",
+            duration: 1.4,
+            delay: -.3,
+            ease: Circ.easeinOut,
+            onComplete: function () {
+                // alert("Hey");
+                animateHomepage();
+            }
+        }, "-=0.6")
+    // .to("#home", {
+    //     y: "0%",
+    //     duration: 1,
+    //     ease: "power1.inOut",
+    // }, "<")
+    // .set("body", {
+    //     overflow: "auto,",
+    // })
+}
 function updateTime() {
     let now = new Date();
     let time = now.toLocaleTimeString('en-US', {
         hour: '2-digit',
         minute: '2-digit',
         hour12: false,
+        hourCycle: "h23",
         timeZone: 'Asia/Karachi'
     });
     document.getElementById("live-time").innerText = `MY LOCAL TIME ${time}`;
 }
 
 setInterval(updateTime, 1000);
-updateTime();
+
 
 gsap.to(".arrow-icon", {
     y: 10,
@@ -95,3 +108,28 @@ gsap.to(".arrow-icon", {
     yoyo: true,
     ease: "power1.inOut"
 });
+
+function animateHomepage() {
+
+
+    var tl = gsap.timeline();
+
+    tl
+    .to("#nav a", {
+        y: 0,
+        opacity: 1,
+        stagger: .05,
+        ease: Expo.easeInOut
+    })
+    .to("#nav a", {
+        y: 0,
+        opacity: 1,
+        stagger: .05,
+        ease: Expo.easeInOut
+    })
+}
+
+valueSetters();
+revealTospan();
+loaderAnimation();
+updateTime();

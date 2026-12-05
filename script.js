@@ -105,13 +105,13 @@ function updateTime() {
 setInterval(updateTime, 1000);
 
 
-gsap.to(".arrow-icon", {
-    y: 10,
-    duration: 2,
-    repeat: -1,
-    yoyo: true,
-    ease: "power1.inOut"
-});
+// gsap.to(".arrow-icon", {
+//     y: 10,
+//     duration: 2,
+//     repeat: -1,
+//     yoyo: true,
+//     ease: "power1.inOut"
+// });
 
 // function animateHomepage() {
 //     var tl = gsap.timeline({
@@ -142,56 +142,49 @@ gsap.to(".arrow-icon", {
 // }
 function animateHomepage() {
     var tl = gsap.timeline({
-    onComplete: function () {
-        alert("Welcome to My Portfolio!");
-    }
-});
+        onComplete: function () {
+            alert("Welcome to My Portfolio!");
+        }
+    });
 
     tl
-    .to("#nav a", {
-        y: 0,
-        opacity: 1,
-        stagger: .05,
-        duration: 1,
-        ease: "power3.out"
-    })
+        .to("#nav a", {
+            y: 0,
+            opacity: 1,
+            stagger: .05,
+            duration: 1,
+            ease: "power3.out"
+        })
 
-    // 1) Creative row
-    .to("#home .row > h1 .child", {
-        y: 0,
-        duration: 1.6,
-        ease: "power4.out"
-    }, "-=0.6")
+        // 1) Creative row
+        .to("#home .row > h1 .child", {
+            y: 0,
+            duration: 1.6,
+            ease: "power4.out"
+        }, "-=0.6")
 
-    // chhota text Creative ke sath
-    .to("#home h5 .child", {
-        y: 0,
-        stagger: .08,
-        duration: 1.2,
-        ease: "power3.out"
-    }, "<0.2")
+        // chhota text Creative ke sath
+        .to("#home h5 .child", {
+            y: 0,
+            stagger: .08,
+            duration: 1.2,
+            ease: "power3.out"
+        }, "<0.2")
 
-    // 2) Visual Developer row, Creative ke 0.8 sec baad
-    .to("#home .row-inner h1 .child", {
-        y: 0,
-        duration: 1.6,
-        ease: "power4.out"
-    }, "<0.6")
+        // 2) Visual Developer row, Creative ke 0.8 sec baad
+        .to("#home .row-inner h1 .child", {
+            y: 0,
+            duration: 1.6,
+            ease: "power4.out"
+        }, "<0.6")
 
-    // arrow Developer ke sath
-    .to("#home .row img", {
-        opacity: 1,
-        // delay: -.8,
-        duration: 0.8,
-        ease: "power2.out"
-    }, "<0.3")
-
-    .to("#toast", {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        ease: "power2.out"
-    });
+        // arrow Developer ke sath
+        .to("#home .row img", {
+            opacity: 1,
+            // delay: -.8,
+            duration: 1,
+            ease: "power1.out"
+        }, "<0.6")
 }
 
 revealTospan();

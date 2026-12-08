@@ -219,7 +219,6 @@ function animateHomepage() {
 //         window.open(arrow.dataset.link, "_blank", "noopener");
 //     });
 // }
-
 function arrowLink() {
     var arrow = document.querySelector(".arrow-icon");
 
@@ -227,6 +226,12 @@ function arrowLink() {
     tip.id = "arrow-tooltip";
     tip.textContent = arrow.dataset.tooltip;
     document.body.appendChild(tip);
+
+    function resetArrow() {
+        tip.style.opacity = 0;
+        gsap.to(arrow, { scale: 1, duration: 0.3, ease: "power2.out" });
+        arrowBounce.resume();
+    }
 
     arrow.addEventListener("mouseenter", function () {
         arrowBounce.pause();
@@ -239,11 +244,7 @@ function arrowLink() {
         tip.style.opacity = 1;
     });
 
-    arrow.addEventListener("mouseleave", function () {
-        gsap.to(arrow, { scale: 1, duration: 0.3, ease: "power2.out" });
-        arrowBounce.resume();
-        tip.style.opacity = 0;
-    });
+    arrow.addEventListener("mouseleave", resetArrow);
 
     arrow.addEventListener("mousedown", function () {
         gsap.to(arrow, { scale: 1.1, duration: 0.1 });
@@ -256,6 +257,13 @@ function arrowLink() {
     arrow.addEventListener("click", function () {
         window.open(arrow.dataset.link, "_blank", "noopener");
     });
+
+    // LinkedIn se wapis aane par tooltip gayab, arrow chhota aur dobara animate
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) resetArrow();
+    });
+    window.addEventListener("pageshow", resetArrow);
+    window.addEventListener("focus", resetArrow);
 }
 
 arrowLink();

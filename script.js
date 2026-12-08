@@ -5,6 +5,11 @@
 //     duration: 2,
 //     ease: "expo.easeinOut"
 // })
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+window.scrollTo(0, 0);
+
 function valueSetters() {
     // gsap.set("#nav a", { y: "-100%", opacity: 0 });
     // gsap.set("#home span .child", { y: "200%" });
@@ -77,10 +82,23 @@ function loaderAnimation() {
             delay: -.3,
             ease: Circ.easeinOut,
             onComplete: function () {
-                // alert("Hey");
+                document.documentElement.classList.remove("loading");
+                document.body.classList.remove("loading");
                 animateHomepage();
             }
         }, "-=0.6")
+    // .to("#green", {
+    //     // height: "0%",
+    //     top: 0,
+    //     y: "-100%",
+    //     duration: 1.2,
+    //     delay: -.3,
+    //     ease: Circ.easeinOut,
+    //     onComplete: function () {
+    //         // alert("Hey");
+    //         animateHomepage();
+    //     }
+    // }, "-=0.6")
     // .to("#home", {
     //     y: "0%",
     //     duration: 1,

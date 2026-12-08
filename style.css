@@ -296,15 +296,14 @@ body {
 
 @media (max-width: 768px) {
 
-    /* Currently available / Local time text */
-    .row h5,
-    .row .text h5,
-    .row .text h5 * {
-        font-size: 12px !important;
+    /* Currently available / Local time */
+    .row .text h5 {
+        font-size: 10px !important;
         font-weight: 800 !important;
         line-height: 1.3 !important;
         color: #111 !important;
         opacity: 1 !important;
+        letter-spacing: 0.02em;
     }
 
     .row .text {
@@ -315,29 +314,7 @@ body {
     .row-inner .arrow-icon {
         width: 28px !important;
         height: 28px !important;
-        left: -8vw;
-        top: 3vw;
-    }
-
-    /* Heading ko thora bara karein taake text zyada jagah le */
-    .row h1,
-    .row-inner h1 {
-        font-size: 17vw;
-    }
-
-    .green-visual {
-        font-size: 16vw;
-        margin-right: 2vw;
-    }
-
-    /* Pehli row: Creative upar, dono text neeche */
-    .row {
-        flex-wrap: wrap;
-        gap: 16px;
-        padding: 0 5vw;
-    }
-
-    .row:nth-child(1) .text {
-        width: 45%;
+        left: -9vw;
+        top: 5vw;
     }
 }

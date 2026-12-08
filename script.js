@@ -219,6 +219,7 @@ function animateHomepage() {
 //         window.open(arrow.dataset.link, "_blank", "noopener");
 //     });
 // }
+
 function arrowLink() {
     var arrow = document.querySelector(".arrow-icon");
 
@@ -229,9 +230,16 @@ function arrowLink() {
 
     function showTip() {
         var r = arrow.getBoundingClientRect();
-        tip.style.left = r.left + r.width / 2 + "px";
-        tip.style.top = r.top - 12 + "px";
-        tip.style.transform = "translate(-50%, -100%)";
+        var w = tip.offsetWidth;
+        var h = tip.offsetHeight;
+
+        // tooltip arrow ke upar, lekin screen se bahar na jaye
+        var left = r.left + r.width / 2 - w / 2;
+        left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+
+        tip.style.transform = "none";
+        tip.style.left = left + "px";
+        tip.style.top = Math.max(8, r.top - h - 12) + "px";
         tip.style.opacity = 1;
     }
 
@@ -241,7 +249,7 @@ function arrowLink() {
         arrowBounce.resume();
     }
 
-    // Sirf mouse ke liye hover effects (touch par ye nahi chalenge)
+    // Sirf mouse ke liye hover effects
     arrow.addEventListener("pointerenter", function (e) {
         if (e.pointerType !== "mouse") return;
         arrowBounce.pause();
@@ -264,27 +272,25 @@ function arrowLink() {
         gsap.to(arrow, { scale: 1.25, duration: 0.15 });
     });
 
-    // Click: desktop par seedha, phone par tooltip dikha kar 0.4 sec baad
+    // Click
     arrow.addEventListener("click", function (e) {
-        var isTouch = e.pointerType && e.pointerType !== "mouse";
+        var isTouch = e.pointerType
+            ? e.pointerType !== "mouse"
+            : window.matchMedia("(pointer: coarse)").matches;
 
         if (isTouch) {
+            // Phone: tooltip dikhao, 0.5 sec baad LinkedIn kholo
             showTip();
-            var w = window.open("", "_blank");
             setTimeout(function () {
-                if (w) {
-                    w.opener = null;
-                    w.location = arrow.dataset.link;
-                } else {
-                    window.location.href = arrow.dataset.link;
-                }
-            }, 400);
+                var win = window.open(arrow.dataset.link, "_blank", "noopener");
+                if (!win) window.location.href = arrow.dataset.link;
+            }, 500);
         } else {
             window.open(arrow.dataset.link, "_blank", "noopener");
         }
     });
 
-    // LinkedIn se wapis aane par tooltip gayab, arrow normal, bounce dobara chalu
+    // LinkedIn se wapis aane par tooltip gayab, arrow normal, bounce chalu
     document.addEventListener("visibilitychange", function () {
         if (!document.hidden) resetArrow();
     });

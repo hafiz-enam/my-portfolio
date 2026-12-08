@@ -294,13 +294,17 @@ body {
     margin-left: -0.1em;
 }
 
-.row-inner .arrow-icon {
+/* .row-inner .arrow-icon {
     cursor: pointer;
     transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .row-inner .arrow-icon:hover {
     transform: scale(1.2);
+} */
+
+.row-inner .arrow-icon {
+    cursor: pointer;
 }
 
 #arrow-tooltip {

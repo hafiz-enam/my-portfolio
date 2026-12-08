@@ -113,6 +113,14 @@ setInterval(updateTime, 1000);
 //     ease: "power1.inOut"
 // });
 
+var arrowBounce = gsap.to(".arrow-icon", {
+    y: 10,
+    duration: 2,
+    repeat: -1,
+    yoyo: true,
+    ease: "power1.inOut"
+});
+
 // function animateHomepage() {
 //     var tl = gsap.timeline({
 //         onComplete: function () {
@@ -187,6 +195,31 @@ function animateHomepage() {
         }, "<0.6")
 }
 
+// function arrowLink() {
+//     var arrow = document.querySelector(".arrow-icon");
+
+//     var tip = document.createElement("div");
+//     tip.id = "arrow-tooltip";
+//     tip.textContent = arrow.dataset.tooltip;
+//     document.body.appendChild(tip);
+
+//     arrow.addEventListener("mouseenter", function () {
+//         var r = arrow.getBoundingClientRect();
+//         tip.style.left = r.left + r.width / 2 + "px";
+//         tip.style.top = r.top - 12 + "px";
+//         tip.style.transform = "translate(-50%, -100%)";
+//         tip.style.opacity = 1;
+//     });
+
+//     arrow.addEventListener("mouseleave", function () {
+//         tip.style.opacity = 0;
+//     });
+
+//     arrow.addEventListener("click", function () {
+//         window.open(arrow.dataset.link, "_blank", "noopener");
+//     });
+// }
+
 function arrowLink() {
     var arrow = document.querySelector(".arrow-icon");
 
@@ -196,6 +229,9 @@ function arrowLink() {
     document.body.appendChild(tip);
 
     arrow.addEventListener("mouseenter", function () {
+        arrowBounce.pause();
+        gsap.to(arrow, { scale: 1.25, duration: 0.3, ease: "back.out(2)" });
+
         var r = arrow.getBoundingClientRect();
         tip.style.left = r.left + r.width / 2 + "px";
         tip.style.top = r.top - 12 + "px";
@@ -204,7 +240,17 @@ function arrowLink() {
     });
 
     arrow.addEventListener("mouseleave", function () {
+        gsap.to(arrow, { scale: 1, duration: 0.3, ease: "power2.out" });
+        arrowBounce.resume();
         tip.style.opacity = 0;
+    });
+
+    arrow.addEventListener("mousedown", function () {
+        gsap.to(arrow, { scale: 1.1, duration: 0.1 });
+    });
+
+    arrow.addEventListener("mouseup", function () {
+        gsap.to(arrow, { scale: 1.25, duration: 0.15 });
     });
 
     arrow.addEventListener("click", function () {

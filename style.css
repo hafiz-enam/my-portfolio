@@ -207,7 +207,7 @@ body {
     opacity: 1;
     font-size: 1vw;
     /* 1366px par ~12px, phir screen ke saath scale */
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.2;
 }
 
@@ -330,13 +330,11 @@ body {
         font-size: clamp(6px, 1.2vw, 9px);
     }
 
-    /* Arrow Slightly Bigger */
-        /* Arrow */
-    .row-inner .arrow-icon {
-        width: 36px !important;
-        height: 36px !important;
-        left: -8vw;
-        top: 0;
+    #home .row .row-inner img.arrow-icon {
+        width: 48px !important;
+        height: 48px !important;
+        left: -9vw;
+        top: -1vw;
     }
 
     /* Keep Hero Text Visible */

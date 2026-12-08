@@ -114,8 +114,8 @@ setInterval(updateTime, 1000);
 // });
 
 var arrowBounce = gsap.to(".arrow-icon", {
-    y: 10,
-    duration: 2,
+    y: "0.8vw",
+    duration: 1.2,
     repeat: -1,
     yoyo: true,
     ease: "power1.inOut"

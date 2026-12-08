@@ -331,9 +331,12 @@ body {
     }
 
     /* Arrow Slightly Bigger */
+       /* Arrow */
     .row-inner .arrow-icon {
-        width: 5vw;
-        height: 5vw;
+        width: 6vw;
+        height: 6vw;
+        left: -8vw;
+        top: 2vw;
     }
 
     /* Keep Hero Text Visible */

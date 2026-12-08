@@ -293,3 +293,27 @@ body {
 .row-inner h1 .parent {
     margin-left: -0.1em;
 }
+
+.row-inner .arrow-icon {
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.row-inner .arrow-icon:hover {
+    transform: scale(1.2);
+}
+
+#arrow-tooltip {
+    position: fixed;
+    padding: 8px 14px;
+    background: #111;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 300;
+    white-space: nowrap;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 99999;
+}

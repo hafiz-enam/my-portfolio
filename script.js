@@ -187,6 +187,32 @@ function animateHomepage() {
         }, "<0.6")
 }
 
+function arrowLink() {
+    var arrow = document.querySelector(".arrow-icon");
+
+    var tip = document.createElement("div");
+    tip.id = "arrow-tooltip";
+    tip.textContent = arrow.dataset.tooltip;
+    document.body.appendChild(tip);
+
+    arrow.addEventListener("mouseenter", function () {
+        var r = arrow.getBoundingClientRect();
+        tip.style.left = r.left + r.width / 2 + "px";
+        tip.style.top = r.top - 12 + "px";
+        tip.style.transform = "translate(-50%, -100%)";
+        tip.style.opacity = 1;
+    });
+
+    arrow.addEventListener("mouseleave", function () {
+        tip.style.opacity = 0;
+    });
+
+    arrow.addEventListener("click", function () {
+        window.open(arrow.dataset.link, "_blank", "noopener");
+    });
+}
+
+arrowLink();
 revealTospan();
 valueSetters();
 loaderAnimation();

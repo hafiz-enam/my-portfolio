@@ -203,20 +203,20 @@ body {
     font-weight: 300;
 } */
 
-/* .row h5 {
-    opacity: 1;
-    font-size: 0.9vw;
-    /* 1366px par ~12px, phir screen ke saath scale */
-    /* font-weight: 300;
-    line-height: 1.2;
-} */ 
-
 .row h5 {
+    opacity: 1;
+    font-size: 1.2vw;
+    /* 1366px par ~12px, phir screen ke saath scale */
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+/* .row h5 {
     opacity: 1;
     font-size: clamp(11px, 0.9vw, 14px);
     font-weight: 300;
     line-height: 1.2;
-}
+} */
 
 .row:nth-child(2) {
     margin-top: 6vw;
@@ -262,7 +262,7 @@ body {
     margin: 0;
     z-index: 10;
 } */
-/* .row-inner .arrow-icon { 2nd
+.row-inner .arrow-icon {
     position: absolute;
     left: -8vw;
     top: 4vw;
@@ -271,9 +271,9 @@ body {
     margin: 0;
     flex-shrink: 0;
     object-fit: contain;
-} */
+}
 
-.row-inner .arrow-icon {
+/* .row-inner .arrow-icon {
     position: absolute;
     left: -8vw;
     top: 4vw;
@@ -282,7 +282,7 @@ body {
     margin: 0;
     flex-shrink: 0;
     object-fit: contain;
-}
+} */
 .row-inner h1 {
     white-space: nowrap;
     font-size: 12vw;
@@ -292,22 +292,4 @@ body {
 
 .row-inner h1 .parent {
     margin-left: -0.1em;
-}
-
-@media (max-width: 768px) {
-
-    /* Currently available / Local time: sirf size aur darkness */
-    #home .row .text h5 {
-        font-size: 7px !important;
-        font-weight: 800 !important;
-        line-height: 1.3 !important;
-        color: #111 !important;
-        opacity: 1 !important;
-    }
-
-    /* Arrow: sirf size, position pehle jaisi */
-    .row-inner .arrow-icon {
-        width: 22px !important;
-        height: 22px !important;
-    }
 }

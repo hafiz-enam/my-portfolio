@@ -319,7 +319,7 @@ body {
 }
 
 /* Mobile Responsive Adjustments */
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 768px) {
 
     /* Hero Small Text Size */
     .row h5 {
@@ -328,8 +328,8 @@ body {
 
     /* Arrow Slightly Bigger */
     .row-inner .arrow-icon {
-        width: 4.5vw;
-        height: 4.5vw;
+        width: 5vw;
+        height: 5vw;
     }
 
     /* Keep Hero Text Visible */

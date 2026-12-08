@@ -205,9 +205,9 @@ body {
 
 .row h5 {
     opacity: 1;
-    font-size: 1.2vw;
+    font-size: 1vw;
     /* 1366px par ~12px, phir screen ke saath scale */
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.2;
 }
 
@@ -316,4 +316,25 @@ body {
     pointer-events: none;
     transition: opacity 0.25s ease;
     z-index: 99999;
+}
+
+/* Mobile Responsive Adjustments */
+@media screen and (max-width: 600px) {
+
+    /* Hero Small Text Size */
+    .row h5 {
+        font-size: clamp(6px, 1.2vw, 9px);
+    }
+
+    /* Arrow Slightly Bigger */
+    .row-inner .arrow-icon {
+        width: 4.5vw;
+        height: 4.5vw;
+    }
+
+    /* Keep Hero Text Visible */
+    .row .text {
+        display: block;
+    }
+
 }

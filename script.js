@@ -227,38 +227,64 @@ function arrowLink() {
     tip.textContent = arrow.dataset.tooltip;
     document.body.appendChild(tip);
 
+    function showTip() {
+        var r = arrow.getBoundingClientRect();
+        tip.style.left = r.left + r.width / 2 + "px";
+        tip.style.top = r.top - 12 + "px";
+        tip.style.transform = "translate(-50%, -100%)";
+        tip.style.opacity = 1;
+    }
+
     function resetArrow() {
         tip.style.opacity = 0;
         gsap.to(arrow, { scale: 1, duration: 0.3, ease: "power2.out" });
         arrowBounce.resume();
     }
 
-    arrow.addEventListener("mouseenter", function () {
+    // Sirf mouse ke liye hover effects (touch par ye nahi chalenge)
+    arrow.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse") return;
         arrowBounce.pause();
         gsap.to(arrow, { scale: 1.25, duration: 0.3, ease: "back.out(2)" });
-
-        var r = arrow.getBoundingClientRect();
-        tip.style.left = r.left + r.width / 2 + "px";
-        tip.style.top = r.top - 12 + "px";
-        tip.style.transform = "translate(-50%, -100%)";
-        tip.style.opacity = 1;
+        showTip();
     });
 
-    arrow.addEventListener("mouseleave", resetArrow);
+    arrow.addEventListener("pointerleave", function (e) {
+        if (e.pointerType !== "mouse") return;
+        resetArrow();
+    });
 
-    arrow.addEventListener("mousedown", function () {
+    arrow.addEventListener("pointerdown", function (e) {
+        if (e.pointerType !== "mouse") return;
         gsap.to(arrow, { scale: 1.1, duration: 0.1 });
     });
 
-    arrow.addEventListener("mouseup", function () {
+    arrow.addEventListener("pointerup", function (e) {
+        if (e.pointerType !== "mouse") return;
         gsap.to(arrow, { scale: 1.25, duration: 0.15 });
     });
 
-    arrow.addEventListener("click", function () {
-        window.open(arrow.dataset.link, "_blank", "noopener");
+    // Click: desktop par seedha, phone par tooltip dikha kar 0.4 sec baad
+    arrow.addEventListener("click", function (e) {
+        var isTouch = e.pointerType && e.pointerType !== "mouse";
+
+        if (isTouch) {
+            showTip();
+            var w = window.open("", "_blank");
+            setTimeout(function () {
+                if (w) {
+                    w.opener = null;
+                    w.location = arrow.dataset.link;
+                } else {
+                    window.location.href = arrow.dataset.link;
+                }
+            }, 400);
+        } else {
+            window.open(arrow.dataset.link, "_blank", "noopener");
+        }
     });
 
-    // LinkedIn se wapis aane par tooltip gayab, arrow chhota aur dobara animate
+    // LinkedIn se wapis aane par tooltip gayab, arrow normal, bounce dobara chalu
     document.addEventListener("visibilitychange", function () {
         if (!document.hidden) resetArrow();
     });

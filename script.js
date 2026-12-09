@@ -10,6 +10,20 @@ if ("scrollRestoration" in history) {
 }
 window.scrollTo(0, 0);
 
+// CSS wali values ke barabar
+var cardStart = [
+    { x: -40, y: -10, r: -8 },
+    { x: -10, y: 0,   r: -4 },
+    { x: 20,  y: 12,  r: 0 }
+];
+
+// Scroll par kitna phailein (card 1 left text se door rahe, is liye us ka x 0)
+var cardSpread = [
+    { x: 0, r: -1 },   // pehla card: apni jagah, bas zara sa rotate
+    { x: 4, r: 1 },    // doosra: thora sa right
+    { x: 9, r: 2 }     // teesra: thora sa zyada right
+];
+
 function valueSetters() {
     // gsap.set("#nav a", { y: "-100%", opacity: 0 });
     // gsap.set("#home span .child", { y: "200%" });
@@ -18,6 +32,15 @@ function valueSetters() {
     gsap.set("#home h1 .child", { y: "200%" });
     gsap.set("#home h5 .child", { y: "100%" });
     gsap.set("#home .row img", { opacity: 0 });
+
+    cardStart.forEach(function (p, i) {
+    gsap.set("#imgright .imgcntnr:nth-child(" + (i + 1) + ")", {
+        x: 0, y: 0,                 // CSS wala px translate cancel
+        xPercent: p.x,
+        yPercent: p.y,
+        rotation: p.r
+    });
+});
 }
 
 function revealTospan() {
@@ -85,6 +108,7 @@ function loaderAnimation() {
                 document.documentElement.classList.remove("loading");
                 document.body.classList.remove("loading");
                 animateHomepage();
+                initScrollAnimation();   // yeh add karein
             }
         }, "-=0.6")
     // .to("#green", {
@@ -314,6 +338,33 @@ function arrowLink() {
     });
     window.addEventListener("pageshow", resetArrow);
     window.addEventListener("focus", resetArrow);
+}
+
+function initScrollAnimation() {
+    if (typeof ScrollTrigger === "undefined") {
+        console.error("ScrollTrigger load nahi hua, index.html check karein");
+        return;
+    }
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.fromTo("#imgright .imgcntnr",
+        {   // FROM: phailey hue
+            xPercent: function (i) { return cardStart[i].x + cardSpread[i].x; },
+            rotation: function (i) { return cardStart[i].r + cardSpread[i].r; }
+        },
+        {   // TO: original (CSS wali) jagah
+            xPercent: function (i) { return cardStart[i].x; },
+            rotation: function (i) { return cardStart[i].r; },
+            ease: "none",
+            immediateRender: true,
+            scrollTrigger: {
+                trigger: "#imagery",
+                start: "top 80%",
+                end: "bottom 20%",
+                scrub: 1
+            }
+        }
+    );
 }
 
 arrowLink();

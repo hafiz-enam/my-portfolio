@@ -5,24 +5,14 @@
 //     duration: 2,
 //     ease: "expo.easeinOut"
 // })
+
+gsap.registerPlugin(DrawSVGPlugin);
+
 if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
 }
 window.scrollTo(0, 0);
 
-// CSS wali values ke barabar
-var cardStart = [
-    { x: -40, y: -10, r: -8 },
-    { x: -10, y: 0,   r: -4 },
-    { x: 20,  y: 12,  r: 0 }
-];
-
-// Scroll par kitna phailein (card 1 left text se door rahe, is liye us ka x 0)
-var cardSpread = [
-    { x: 0, r: -1 },   // pehla card: apni jagah, bas zara sa rotate
-    { x: 4, r: 1 },    // doosra: thora sa right
-    { x: 9, r: 2 }     // teesra: thora sa zyada right
-];
 
 function valueSetters() {
     // gsap.set("#nav a", { y: "-100%", opacity: 0 });
@@ -32,15 +22,8 @@ function valueSetters() {
     gsap.set("#home h1 .child", { y: "200%" });
     gsap.set("#home h5 .child", { y: "100%" });
     gsap.set("#home .row img", { opacity: 0 });
+    gsap.set('#Visual [id$="_path"]', { drawSVG: 0 });
 
-    cardStart.forEach(function (p, i) {
-    gsap.set("#imgright .imgcntnr:nth-child(" + (i + 1) + ")", {
-        x: 0, y: 0,                 // CSS wala px translate cancel
-        xPercent: p.x,
-        yPercent: p.y,
-        rotation: p.r
-    });
-});
 }
 
 function revealTospan() {
@@ -85,6 +68,10 @@ function loaderAnimation() {
         duration: 0.8,
         ease: "power4.inOut",
     }, "+=0.2")
+        .to("#loader .spinner", {      // NAYA: spinner fade out
+            opacity: 0,
+            duration: 0.4
+        }, "<")
         .to("#loader", {
             height: 0,
             duration: 0.5,
@@ -111,27 +98,43 @@ function loaderAnimation() {
                 initScrollAnimation();   // yeh add karein
             }
         }, "-=0.6")
-    // .to("#green", {
-    //     // height: "0%",
-    //     top: 0,
-    //     y: "-100%",
-    //     duration: 1.2,
-    //     delay: -.3,
-    //     ease: Circ.easeinOut,
-    //     onComplete: function () {
-    //         // alert("Hey");
-    //         animateHomepage();
-    //     }
-    // }, "-=0.6")
-    // .to("#home", {
-    //     y: "0%",
-    //     duration: 1,
-    //     ease: "power1.inOut",
-    // }, "<")
-    // .set("body", {
-    //     overflow: "auto,",
-    // })
+        // arrow Developer ke baad
+        .to("#home .row img", {
+            opacity: 1,
+            duration: 1,
+            ease: "power1.out"
+        }, ">")
+
+        // "Visual" hand-drawn: v, i, s, u, a, l, dot
+        .fromTo("#v_path", { drawSVG: 0 }, { drawSVG: "100%", duration: .5, ease: "power1.out" }, ">+0.2")
+        .fromTo("#i_path", { drawSVG: 0 }, { drawSVG: "100%", duration: .6, ease: "power1.out" }, "-=.7")
+        .fromTo("#s_path", { drawSVG: 0 }, { drawSVG: "100%", duration: .8, ease: "power1.out" }, "-=.6")
+        .fromTo("#u_path", { drawSVG: 0 }, { drawSVG: "100%", duration: .9, ease: "power1.out" }, "-=.7")
+        .fromTo("#a_path", { drawSVG: 0 }, { drawSVG: "100%", duration: 1, ease: "power1.out" }, "-=.4")
+        .fromTo("#l_path", { drawSVG: 0 }, { drawSVG: "100%", duration: 1.2, ease: "power4.out" }, "-=.5")
+        .fromTo("#dot_path", { drawSVG: 0 }, { drawSVG: "100%", duration: .3, ease: "power1.out" });
 }
+
+// .to("#green", {
+//     // height: "0%",
+//     top: 0,
+//     y: "-100%",
+//     duration: 1.2,
+//     delay: -.3,
+//     ease: Circ.easeinOut,
+//     onComplete: function () {
+//         // alert("Hey");
+//         animateHomepage();
+//     }
+// }, "-=0.6")
+// .to("#home", {
+//     y: "0%",
+//     duration: 1,
+//     ease: "power1.inOut",
+// }, "<")
+// .set("body", {
+//     overflow: "auto,",
+// })
 function updateTime() {
     let now = new Date();
     let time = now.toLocaleTimeString('en-US', {
@@ -347,26 +350,45 @@ function initScrollAnimation() {
     }
     gsap.registerPlugin(ScrollTrigger);
 
-    gsap.fromTo("#imgright .imgcntnr",
-        {   // FROM: phailey hue
-            xPercent: function (i) { return cardStart[i].x + cardSpread[i].x; },
-            rotation: function (i) { return cardStart[i].r + cardSpread[i].r; }
-        },
-        {   // TO: original (CSS wali) jagah
-            xPercent: function (i) { return cardStart[i].x; },
-            rotation: function (i) { return cardStart[i].r; },
-            ease: "none",
-            immediateRender: true,
-            scrollTrigger: {
-                trigger: "#imagery",
-                start: "top 80%",
-                end: "bottom 20%",
-                scrub: 1
-            }
-        }
-    );
+
+
+    // Feat Works title reveal
+    gsap.from("#work .works-title .child", {
+        scrollTrigger: { trigger: "#work .works-title", start: "top 85%" },
+        y: "100%",
+        duration: 1.2,
+        ease: "power4.out"
+    });
+
+    var cards = document.querySelectorAll("#imgright .imgcntnr");
+
+    if (window.innerWidth > 1000) {
+        // Desktop
+        gsap.from(cards[0], { scrollTrigger: { trigger: cards[0], scrub: true }, y: "-18%", rotation: -20 });
+        gsap.from(cards[1], { scrollTrigger: { trigger: cards[1], scrub: true }, y: "-12%", rotation: -10 });
+        gsap.from(cards[2], { scrollTrigger: { trigger: cards[2], scrub: true }, y: "-6%", rotation: -5 });
+    } else {
+        // Mobile / tablet
+        gsap.from(cards[0], { scrollTrigger: { trigger: cards[0], end: "bottom 0", scrub: true }, y: "-35%" });
+        gsap.from(cards[1], { scrollTrigger: { trigger: cards[1], end: "bottom 0", scrub: true }, y: "-22%" });
+        gsap.from(cards[2], { scrollTrigger: { trigger: cards[2], end: "bottom 0", scrub: true }, y: "-10%" });
+    }
 }
 
+// Services divider line: scroll par screen mein aate hi khulti hai
+function initServicesLine() {
+    var hr = document.querySelector("#work hr");
+    if (!hr) return;
+
+    new IntersectionObserver(function (entries, observer) {
+        if (entries[0].isIntersecting) {
+            hr.classList.add("is-inview");
+            observer.disconnect();
+        }
+    }).observe(hr);
+}
+
+initServicesLine();
 arrowLink();
 revealTospan();
 valueSetters();

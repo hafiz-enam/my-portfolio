@@ -15,9 +15,6 @@ window.scrollTo(0, 0);
 
 
 function valueSetters() {
-    // gsap.set("#nav a", { y: "-100%", opacity: 0 });
-    // gsap.set("#home span .child", { y: "200%" });
-    // gsap.set("#home .row img", { opacity: 0 })
     gsap.set("#nav a", { y: "-100%", opacity: 0 });
     gsap.set("#home h1 .child", { y: "200%" });
     gsap.set("#home h5 .child", { y: "100%" });
@@ -48,11 +45,7 @@ function revealTospan() {
         });
 }
 
-
-
 function loaderAnimation() {
-
-    // gsap.set("#home", { y: "100%" });
 
     var tl = gsap.timeline();
 
@@ -166,33 +159,6 @@ var arrowBounce = gsap.to(".arrow-icon", {
     ease: "power1.inOut"
 });
 
-// function animateHomepage() {
-//     var tl = gsap.timeline({
-//         onComplete: function () {
-//             alert("Welcome to My Portfolio!");
-//         }
-//     });
-
-//     tl
-//         .to("#nav a", {
-//             y: 0,
-//             opacity: 1,
-//             stagger: .05,
-//             ease: Expo.easeInOut
-//         })
-//         .to("#home .parent .child", {
-//             y: 0,
-//             stagger: .1,
-//             duration: 2,
-//             ease: Expo.easeInOut
-//         })
-//         .to("#home .row img", {
-//             y: 0,
-//             opacity: 1,
-//             duration: 1.5,
-//             ease: Expo.easeInOut
-//         })
-// }
 function animateHomepage() {
     var tl = gsap.timeline({
         onComplete: function () {
@@ -239,31 +205,6 @@ function animateHomepage() {
             ease: "power1.out"
         }, "<0.6")
 }
-
-// function arrowLink() {
-//     var arrow = document.querySelector(".arrow-icon");
-
-//     var tip = document.createElement("div");
-//     tip.id = "arrow-tooltip";
-//     tip.textContent = arrow.dataset.tooltip;
-//     document.body.appendChild(tip);
-
-//     arrow.addEventListener("mouseenter", function () {
-//         var r = arrow.getBoundingClientRect();
-//         tip.style.left = r.left + r.width / 2 + "px";
-//         tip.style.top = r.top - 12 + "px";
-//         tip.style.transform = "translate(-50%, -100%)";
-//         tip.style.opacity = 1;
-//     });
-
-//     arrow.addEventListener("mouseleave", function () {
-//         tip.style.opacity = 0;
-//     });
-
-//     arrow.addEventListener("click", function () {
-//         window.open(arrow.dataset.link, "_blank", "noopener");
-//     });
-// }
 
 function arrowLink() {
     var arrow = document.querySelector(".arrow-icon");

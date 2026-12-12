@@ -444,16 +444,19 @@ cards.forEach((card, index) => {
         `url(https://picsum.photos/600/900?random=${random})`;
 });
 
-// Socials dropdown: mobile par click se khule/band ho (desktop par hover CSS se chalta hai)
-(function () {
-    var social = document.querySelector(".c-nav-social");
-    if (!social) return;
-    var toggle = social.querySelector(".c-nav-social__toggle");
+// Socials + Contact dropdown: mobile par click se khule/band ho
+document.querySelectorAll(".c-nav-social").forEach(function (menu) {
+    var toggle = menu.querySelector(".c-nav-social__toggle");
     toggle.addEventListener("click", function (e) {
         e.preventDefault();
-        social.classList.toggle("open");
+        document.querySelectorAll(".c-nav-social.open").forEach(function (other) {
+            if (other !== menu) other.classList.remove("open");
+        });
+        menu.classList.toggle("open");
     });
-    document.addEventListener("click", function (e) {
-        if (!social.contains(e.target)) social.classList.remove("open");
+});
+document.addEventListener("click", function (e) {
+    document.querySelectorAll(".c-nav-social.open").forEach(function (menu) {
+        if (!menu.contains(e.target)) menu.classList.remove("open");
     });
-})();
+});

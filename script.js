@@ -301,6 +301,20 @@ function initScrollAnimation() {
         ease: "power4.out"
     });
 
+        // Project images ka parallax (original mein Locomotive karta tha)
+    document.querySelectorAll(".c-project").forEach(function (project) {
+        var img = project.querySelector("img");
+        gsap.fromTo(img,
+            { yPercent: -6, scale: 1.15 },
+            {
+                yPercent: 6,
+                scale: 1.15,
+                ease: "none",
+                scrollTrigger: { trigger: project, start: "top bottom", end: "bottom top", scrub: true }
+            }
+        );
+    });
+
     var cards = document.querySelectorAll("#imgright .imgcntnr");
 
     if (window.innerWidth > 1000) {
@@ -335,3 +349,50 @@ revealTospan();
 valueSetters();
 loaderAnimation();
 updateTime();
+
+
+function initWorks() {
+    var colors  = ["#C1C6D7", "#FF99A8", "#DBCABD", "#FFBC99", "#E5B5B3"];
+    var workBg  = document.querySelector("#js-work-bg");
+    var cursor  = document.querySelector("#js-cursor");
+    var work    = document.querySelector("#work");
+    if (!workBg || !cursor) return;
+
+    var previews = cursor.querySelectorAll(":scope > div");
+
+    document.querySelectorAll(".c-project").forEach(function (project, i) {
+        var q = function (s) { return project.querySelector(s); };
+
+        project.addEventListener("mouseenter", function () {
+            // arrow animation
+            gsap.timeline()
+                .set(q(".ln1"), { drawSVG: "100%" })
+                .set(q(".ln2"), { drawSVG: 0 })
+                .set(q(".ah1"), { drawSVG: "100%" })
+                .set(q(".ah2"), { drawSVG: 0 })
+                .to(q(".ln1"), { drawSVG: "100% 100%", duration: 0.2 })
+                .to(q(".ah1"), { drawSVG: "100% 100%", duration: 0.2 })
+                .to(q(".ah2"), { drawSVG: "100%", duration: 0.4 })
+                .to(q(".ln2"), { drawSVG: "100%", duration: 0.2 });
+
+            // background colour
+            workBg.classList.add("--transparent");
+            workBg.style.background = colors[i];
+
+            // preview dikhao
+            if (previews[i]) previews[i].classList.add("--visible");
+        });
+
+        project.addEventListener("mouseleave", function () {
+            workBg.classList.remove("--transparent");
+            if (previews[i]) previews[i].classList.remove("--visible");
+        });
+    });
+
+    // preview mouse ke peeche chalta hai
+    work.addEventListener("mousemove", function (e) {
+        gsap.to(cursor, { x: e.clientX - 18, y: e.clientY - 10, duration: 0.5 });
+    });
+}
+
+initWorks();

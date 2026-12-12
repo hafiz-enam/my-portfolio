@@ -401,6 +401,7 @@ body.loading {
 }
 
 #imgleft h1 {
+    font-family: "Mazius", serif;
     font-size: 2.4vw;
     letter-spacing: .4px;
     font-weight: 500;
@@ -1186,11 +1187,11 @@ body.loading {
     @keyframes roundb-1 {
 
         0%,
-        20% {
+        25% {
             opacity: 1
         }
 
-        21%,
+        26%,
         to {
             opacity: 0
         }
@@ -1199,16 +1200,16 @@ body.loading {
     @keyframes roundb-2 {
 
         0%,
-        20% {
+        25% {
             opacity: 0
         }
 
-        21%,
-        40% {
+        26%,
+        50% {
             opacity: 1
         }
 
-        41%,
+        51%,
         to {
             opacity: 0
         }
@@ -1217,16 +1218,16 @@ body.loading {
     @keyframes roundb-3 {
 
         0%,
-        40% {
+        50% {
             opacity: 0
         }
 
-        41%,
-        60% {
+        51%,
+        75% {
             opacity: 1
         }
 
-        61%,
+        76%,
         to {
             opacity: 0
         }
@@ -1235,29 +1236,11 @@ body.loading {
     @keyframes roundb-4 {
 
         0%,
-        60% {
+        75% {
             opacity: 0
         }
 
-        61%,
-        80% {
-            opacity: 1
-        }
-
-        81%,
-        to {
-            opacity: 0
-        }
-    }
-
-    @keyframes roundb-5 {
-
-        0%,
-        80% {
-            opacity: 0
-        }
-
-        81%,
+        76%,
         to {
             opacity: 1
         }
@@ -1348,7 +1331,4 @@ body.loading {
         animation-name: roundb-4;
     }
 
-    .c-cursor>div.--visible div img:nth-child(5) {
-        animation-name: roundb-5;
-    }
 }

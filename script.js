@@ -301,7 +301,7 @@ function initScrollAnimation() {
         ease: "power4.out"
     });
 
-        // Project images ka parallax (original mein Locomotive karta tha)
+    // Project images ka parallax (original mein Locomotive karta tha)
     document.querySelectorAll(".c-project").forEach(function (project) {
         var img = project.querySelector("img");
         gsap.fromTo(img,
@@ -352,13 +352,49 @@ updateTime();
 
 
 function initWorks() {
-    var colors  = ["#C1C6D7", "#FF99A8", "#DBCABD", "#FFBC99", "#E5B5B3"];
-    var workBg  = document.querySelector("#js-work-bg");
-    var cursor  = document.querySelector("#js-cursor");
-    var work    = document.querySelector("#work");
+    var colors = ["#C1C6D7", "#FF99A8", "#DBCABD", "#FFBC99", "#E5B5B3"];
+    var workBg = document.querySelector("#js-work-bg");
+    var cursor = document.querySelector("#js-cursor");
+    var work = document.querySelector("#work");
     if (!workBg || !cursor) return;
 
     var previews = cursor.querySelectorAll(":scope > div");
+
+    var themePools = {};
+
+    function loadThemePool(theme) {
+        if (themePools[theme]) return themePools[theme];
+        var page = 1 + Math.floor(Math.random() * 5);
+        themePools[theme] = fetch("https://api.openverse.org/v1/images/?q=" + theme +
+            "&page_size=20&page=" + page + "&filter_dead=true")
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                return (data.results || [])
+                    .map(function (item) { return item.thumbnail || item.url; })
+                    .filter(Boolean);
+            })
+            .catch(function () { return []; });
+        return themePools[theme];
+    }
+
+    function refreshPreview(preview) {
+        if (!preview) return;
+        var theme = preview.getAttribute("data-theme");
+        if (!theme) return;
+        loadThemePool(theme).then(function (pool) {
+            if (!pool.length) return;
+            var imgs = preview.querySelectorAll("img");
+            var shuffled = pool.slice().sort(function () { return Math.random() - 0.5; });
+            imgs.forEach(function (img, k) {
+                if (shuffled[k]) img.src = shuffled[k];
+            });
+        });
+    }
+
+    previews.forEach(function (preview) {
+        var theme = preview.getAttribute("data-theme");
+        if (theme) loadThemePool(theme);
+    });
 
     document.querySelectorAll(".c-project").forEach(function (project, i) {
         var q = function (s) { return project.querySelector(s); };
@@ -380,6 +416,7 @@ function initWorks() {
             workBg.style.background = colors[i];
 
             // preview dikhao
+            refreshPreview(previews[i]);
             if (previews[i]) previews[i].classList.add("--visible");
         });
 

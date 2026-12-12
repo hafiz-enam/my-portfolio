@@ -443,3 +443,17 @@ cards.forEach((card, index) => {
     card.style.backgroundImage =
         `url(https://picsum.photos/600/900?random=${random})`;
 });
+
+// Socials dropdown: mobile par click se khule/band ho (desktop par hover CSS se chalta hai)
+(function () {
+    var social = document.querySelector(".c-nav-social");
+    if (!social) return;
+    var toggle = social.querySelector(".c-nav-social__toggle");
+    toggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        social.classList.toggle("open");
+    });
+    document.addEventListener("click", function (e) {
+        if (!social.contains(e.target)) social.classList.remove("open");
+    });
+})();

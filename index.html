@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
     <title>My Portfolio Website</title>
@@ -30,6 +31,7 @@
         <div id="green"></div>
         <div id="home">
             <div id="nav">
+
                 <a href="#">
                     Hafiz Enam
                     <span id="line1" class="line"></span>
@@ -41,11 +43,33 @@
                     <span id="line1" class="line"></span>
                     <span id="line2" class="line"></span>
                 </a>
-                <a href="#">
-                    Socials
-                    <span id="line1" class="line"></span>
-                    <span id="line2" class="line"></span>
-                </a>
+                <!-- NAYA: yeh div wali line Socials se pehle add karein -->
+                <div class="c-nav-social">
+
+                    <!-- PURANA SOCIALS: yeh waisa hi rahega, sirf class add hui hai -->
+                    <a href="#" class="c-nav-social__toggle">
+                        Socials
+                        <span id="line1" class="line"></span>
+                        <span id="line2" class="line"></span>
+                    </a>
+
+                    <!-- NAYA: dropdown menu Socials ke baad add karein -->
+                    <div class="c-nav-social__dropdown">
+                        <ul>
+                            <li style="--order:1"><a href="https://www.linkedin.com/in/hafiz-enam-9b9b3b446/Hafiz-Enam"
+                                    target="_blank"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a></li>
+                            <li style="--order:2"><a href="https://github.com/hafiz-enam" target="_blank"><i
+                                        class="fa-brands fa-github"></i>GitHub</a></li>
+                            <li style="--order:3"><a href="https://www.facebook.com/h.enamrajput7294" target="_blank"><i
+                                        class="fa-brands fa-facebook-f"></i>Facebook</a></li>
+                            <li style="--order:4"><a href="https://wa.me/923294636704" target="_blank"><i
+                                        class="fa-brands fa-whatsapp"></i>WhatsApp</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- NAYA: yeh band karne wala div aakhir mein add karein -->
+                </div>
+
                 <a href="#">
                     Contact
                     <span id="line1" class="line"></span>

@@ -1332,3 +1332,117 @@ body.loading {
     }
 
 }
+.c-nav-social {
+    position: relative;
+    display: inline-block
+}
+
+.c-nav-social>a {
+    z-index: 4;
+    position: relative
+}
+
+.c-nav-social:hover {
+    color: #383838
+}
+
+.c-nav-social__dropdown {
+    position: absolute;
+    top: -20px;
+    left: -46px;
+    width: 160px;
+    background: #fff;
+    border-radius: 25px;
+    visibility: hidden;
+    transition: .4s;
+    transition-timing-function: cubic-bezier(0, .89, .41, 1);
+    opacity: 0;
+    transform: translateY(-10px);
+    transform-origin: top
+}
+
+.c-nav-social__dropdown:after {
+    content: url(drop-down.svg);
+    position: absolute;
+    right: 28px;
+    top: 15px;
+    z-index: 4;
+    width: 20px
+}
+
+.c-nav-social__dropdown ul {
+    list-style: none;
+    margin: 0;
+    padding: 58px 0 8px;
+    position: relative
+}
+
+.c-nav-social__dropdown ul:before {
+    content: "";
+    width: 80%;
+    height: 1px;
+    position: absolute;
+    top: 54px;
+    display: block;
+    background-color: rgba(65, 65, 65, .3);
+    right: 10%;
+    transition: .4s;
+    transform: scale(0)
+}
+
+.c-nav-social__dropdown li {
+    padding: 10px 20px;
+    margin: 5px;
+    position: relative;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(20%);
+    transition: .8s;
+    transition-timing-function: cubic-bezier(0, .89, .41, 1);
+    border-radius: 50px
+}
+
+.c-nav-social__dropdown li a {
+    position: relative;
+    z-index: 1;
+    color: #383838;
+    border-radius: 50px;
+    text-decoration: none !important
+}
+
+.c-nav-social__dropdown li a:after,
+.c-nav-social__dropdown li a:before {
+    display: none
+}
+
+.c-nav-social:hover .c-nav-social__dropdown,
+.c-nav-social.open .c-nav-social__dropdown {
+    pointer-events: all;
+    visibility: visible;
+    opacity: 1;
+    transform: translate(0)
+}
+
+.c-nav-social:hover .c-nav-social__dropdown ul:before,
+.c-nav-social.open .c-nav-social__dropdown ul:before {
+    transform: scale(1)
+}
+
+.c-nav-social:hover .c-nav-social__dropdown li,
+.c-nav-social.open .c-nav-social__dropdown li {
+    opacity: 1;
+    transform: translate(0);
+    transition-delay: calc(var(--order)*100ms)
+}
+
+.c-nav-social__dropdown li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.c-nav-social__dropdown li a i {
+    width: 16px;
+    text-align: center;
+    font-size: 15px;
+}

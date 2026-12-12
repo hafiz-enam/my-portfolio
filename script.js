@@ -396,3 +396,13 @@ function initWorks() {
 }
 
 initWorks();
+
+
+const cards = document.querySelectorAll("#imgright .imgcntnr");
+
+cards.forEach((card, index) => {
+    const random = Math.random().toString(36).substring(2);
+
+    card.style.backgroundImage =
+        `url(https://picsum.photos/600/900?random=${random})`;
+});

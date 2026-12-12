@@ -254,15 +254,22 @@ body.loading {
 
 .row h5 {
     opacity: 1;
-    font-size: 12px;           /* original: fixed 12px (pehle 1vw tha) */
+    font-size: 12px;
+    /* original: fixed 12px (pehle 1vw tha) */
     font-weight: 500;
-    line-height: 121%;         /* original jaisa */
+    line-height: 121%;
+    /* original jaisa */
     text-transform: uppercase;
-    color: #a2a2a2;            /* original ka grey */
+    color: #a2a2a2;
+    /* original ka grey */
 }
 
 @media (min-width: 2800px) {
-    .row h5 { font-size: 18px; }   /* original mein bohat bade screen par 18px */
+    .row h5 {
+        font-size: 18px;
+    }
+
+    /* original mein bohat bade screen par 18px */
 }
 
 
@@ -313,24 +320,13 @@ body.loading {
 .row-inner .arrow-icon {
     position: absolute;
     left: -8vw;
-    top: 4vw;
-    width: 3.5vw;
-    height: 3.5vw;
+    top: 3.6vw;
+    width: 4vw;
+    height: 4vw;
     margin: 0;
     flex-shrink: 0;
     object-fit: contain;
 }
-
-/* .row-inner .arrow-icon {
-    position: absolute;
-    left: -8vw;
-    top: 4vw;
-    width: clamp(28px, 3.5vw, 60px);
-    height: clamp(28px, 3.5vw, 60px);
-    margin: 0;
-    flex-shrink: 0;
-    object-fit: contain;
-} */
 
 .c-visual {
     flex-shrink: 0;
@@ -488,7 +484,7 @@ body.loading {
 
 #imgright .imgcntnr {
     width: 80%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 2.5 / 4;
     /* photo ki shape, chaho to badal lo */
     border-radius: 30px;
     overflow: hidden;
@@ -683,7 +679,7 @@ body.loading {
 @media screen and (max-width: 768px) {
 
     /* Hero Small Text Size */
-        .row h5 {
+    .row h5 {
         font-family: "Urbanist", sans-serif;
         font-size: 12px;
         font-weight: 500;
@@ -767,7 +763,9 @@ body.loading {
     transition: .6s;
 }
 
-.c-work-bg { z-index: -1; }
+.c-work-bg {
+    z-index: -1;
+}
 
 .c-work-bg::before {
     content: "";
@@ -775,16 +773,22 @@ body.loading {
     opacity: 1;
 }
 
-.c-work-bg.--transparent::before { opacity: 0; }
+.c-work-bg.--transparent::before {
+    opacity: 0;
+}
 
 /* ===== Projects ===== */
-.c-project__row { display: block; }
+.c-project__row {
+    display: block;
+}
 
 .c-project__row .u-width-1,
 .c-project__row .u-width-2,
 .c-project__row .u-width-3,
 .c-project__row .u-width-4,
-.c-project__row .u-width-5 { width: 100%; }
+.c-project__row .u-width-5 {
+    width: 100%;
+}
 
 .c-project {
     position: relative;
@@ -833,17 +837,26 @@ body.loading {
     transition: .4s;
 }
 
-.c-project-info>p:first-child { transition-delay: .1s; }
-.c-project-info>p:nth-child(2) { transition-delay: .2s; }
+.c-project-info>p:first-child {
+    transition-delay: .1s;
+}
+
+.c-project-info>p:nth-child(2) {
+    transition-delay: .2s;
+}
 
 .c-project:hover .c-project-info>p {
     opacity: 1;
     transform: translate(0);
 }
 
-.c-project:hover .c-project-info>p:nth-child(2) { transition-delay: .3s !important; }
+.c-project:hover .c-project-info>p:nth-child(2) {
+    transition-delay: .3s !important;
+}
 
-.c-project-cta { display: flex; }
+.c-project-cta {
+    display: flex;
+}
 
 .c-project-cta p {
     font-size: 22px;
@@ -862,7 +875,9 @@ body.loading {
     height: max-content;
 }
 
-.c-prj-btn svg { width: 18px; }
+.c-prj-btn svg {
+    width: 18px;
+}
 
 /* ===== Archive ===== */
 .c-archive {
@@ -870,7 +885,10 @@ body.loading {
     margin-top: 15vh;
 }
 
-.c-archive li { margin: 5px 0; list-style: none; }
+.c-archive li {
+    margin: 5px 0;
+    list-style: none;
+}
 
 .c-archive li:after {
     content: "🡥";
@@ -912,7 +930,10 @@ body.loading {
     transition-property: transform;
 }
 
-.c-archive a:after { right: 0; transform-origin: right; }
+.c-archive a:after {
+    right: 0;
+    transform-origin: right;
+}
 
 .c-archive a:before {
     left: 0;
@@ -921,8 +942,15 @@ body.loading {
     transition-delay: .2s;
 }
 
-.c-archive a:hover:after { transform: scaleX(0); transition: 0; }
-.c-archive a:hover:before { transform: scale(1); transition-delay: 0; }
+.c-archive a:hover:after {
+    transform: scaleX(0);
+    transition: 0;
+}
+
+.c-archive a:hover:before {
+    transform: scale(1);
+    transition-delay: 0;
+}
 
 /* ===== See Playbook button ===== */
 .c-play-btn {
@@ -941,7 +969,10 @@ body.loading {
     overflow: hidden;
 }
 
-.c-play-btn>span { position: relative; z-index: 2; }
+.c-play-btn>span {
+    position: relative;
+    z-index: 2;
+}
 
 .button {
     pointer-events: auto;
@@ -1008,8 +1039,13 @@ body.loading {
     transition-delay: .15s;
 }
 
-.button--bestia>span { display: block; }
-.button--bestia:hover>span { mix-blend-mode: difference; }
+.button--bestia>span {
+    display: block;
+}
+
+.button--bestia:hover>span {
+    mix-blend-mode: difference;
+}
 
 /* ===== Desktop (768px+) ===== */
 @media (min-width: 768px) {
@@ -1020,18 +1056,53 @@ body.loading {
         margin-bottom: 16vh;
     }
 
-    .c-project__row .u-width-1 { width: 55%; }
-    .c-project__row .u-width-2 { width: 32%; transform: translate(-20%); }
-    .c-project__row .u-width-2 a { padding-top: 68% !important; }
-    .c-project__row .u-width-3 { width: 55%; transform: translate(35%); }
-    .c-project__row .u-width-3 a { padding-top: 66% !important; }
-    .c-project__row .u-width-4 { width: 34%; transform: translateY(42%); }
-    .c-project__row .u-width-4 a { padding-top: 60% !important; }
-    .c-project__row .u-width-5 { width: 58%; }
-    .c-project__row .u-width-5 a { padding-top: 60% !important; }
+    .c-project__row .u-width-1 {
+        width: 55%;
+    }
 
-    .c-project { border-radius: 50px; margin: 0; }
-    .c-project a { padding-top: 75%; }
+    .c-project__row .u-width-2 {
+        width: 32%;
+        transform: translate(-20%);
+    }
+
+    .c-project__row .u-width-2 a {
+        padding-top: 68% !important;
+    }
+
+    .c-project__row .u-width-3 {
+        width: 55%;
+        transform: translate(35%);
+    }
+
+    .c-project__row .u-width-3 a {
+        padding-top: 66% !important;
+    }
+
+    .c-project__row .u-width-4 {
+        width: 34%;
+        transform: translateY(42%);
+    }
+
+    .c-project__row .u-width-4 a {
+        padding-top: 60% !important;
+    }
+
+    .c-project__row .u-width-5 {
+        width: 58%;
+    }
+
+    .c-project__row .u-width-5 a {
+        padding-top: 60% !important;
+    }
+
+    .c-project {
+        border-radius: 50px;
+        margin: 0;
+    }
+
+    .c-project a {
+        padding-top: 75%;
+    }
 
     .c-project a img {
         width: 105%;
@@ -1040,17 +1111,27 @@ body.loading {
         transition: .6s cubic-bezier(0, .89, .41, 1);
     }
 
-    .c-project:hover img { filter: saturate(0); }
+    .c-project:hover img {
+        filter: saturate(0);
+    }
 
     .c-project-cta p {
         font-size: 36px;
         padding: 15px 55px;
     }
 
-    .c-prj-btn { padding: 24px; }
-    .c-prj-btn svg { width: 24px; }
+    .c-prj-btn {
+        padding: 24px;
+    }
 
-    .c-archive { margin-left: 65.4%; margin-top: 50vh; }
+    .c-prj-btn svg {
+        width: 24px;
+    }
+
+    .c-archive {
+        margin-left: 65.4%;
+        margin-top: 50vh;
+    }
 
     .c-play-btn {
         padding: 24px 0 !important;
@@ -1058,10 +1139,15 @@ body.loading {
         font-size: 20px !important;
     }
 
-    .c-play-btn:hover>span { color: #fff; }
+    .c-play-btn:hover>span {
+        color: #fff;
+    }
 
-    .button--bestia .button__bg:before { padding-bottom: 45%; }
+    .button--bestia .button__bg:before {
+        padding-bottom: 45%;
+    }
 }
+
 /* ===== Hover par background colour wala layer ===== */
 #work {
     isolation: isolate;
@@ -1092,14 +1178,90 @@ body.loading {
 }
 
 /* ===== Hover preview cursor (sirf desktop) ===== */
-.c-cursor { display: none; }
+.c-cursor {
+    display: none;
+}
 
 @media (min-width: 768px) {
-    @keyframes roundb-1 { 0%, 20% { opacity: 1 } 21%, to { opacity: 0 } }
-    @keyframes roundb-2 { 0%, 20% { opacity: 0 } 21%, 40% { opacity: 1 } 41%, to { opacity: 0 } }
-    @keyframes roundb-3 { 0%, 40% { opacity: 0 } 41%, 60% { opacity: 1 } 61%, to { opacity: 0 } }
-    @keyframes roundb-4 { 0%, 60% { opacity: 0 } 61%, 80% { opacity: 1 } 81%, to { opacity: 0 } }
-    @keyframes roundb-5 { 0%, 80% { opacity: 0 } 81%, to { opacity: 1 } }
+    @keyframes roundb-1 {
+
+        0%,
+        20% {
+            opacity: 1
+        }
+
+        21%,
+        to {
+            opacity: 0
+        }
+    }
+
+    @keyframes roundb-2 {
+
+        0%,
+        20% {
+            opacity: 0
+        }
+
+        21%,
+        40% {
+            opacity: 1
+        }
+
+        41%,
+        to {
+            opacity: 0
+        }
+    }
+
+    @keyframes roundb-3 {
+
+        0%,
+        40% {
+            opacity: 0
+        }
+
+        41%,
+        60% {
+            opacity: 1
+        }
+
+        61%,
+        to {
+            opacity: 0
+        }
+    }
+
+    @keyframes roundb-4 {
+
+        0%,
+        60% {
+            opacity: 0
+        }
+
+        61%,
+        80% {
+            opacity: 1
+        }
+
+        81%,
+        to {
+            opacity: 0
+        }
+    }
+
+    @keyframes roundb-5 {
+
+        0%,
+        80% {
+            opacity: 0
+        }
+
+        81%,
+        to {
+            opacity: 1
+        }
+    }
 
     .c-cursor {
         position: fixed;
@@ -1111,7 +1273,7 @@ body.loading {
         pointer-events: none;
     }
 
-    .c-cursor > div {
+    .c-cursor>div {
         opacity: 0;
         transition: opacity .4s cubic-bezier(0, .89, .41, 1);
         position: absolute;
@@ -1121,7 +1283,7 @@ body.loading {
     }
 
     /* "Behance" wali pill */
-    .c-cursor > div p {
+    .c-cursor>div p {
         padding: 12px 35px;
         background: #fff;
         color: #414141;
@@ -1136,7 +1298,7 @@ body.loading {
     }
 
     /* pill ke left mein gol ring */
-    .c-cursor > div p:after {
+    .c-cursor>div p:after {
         position: absolute;
         height: 94%;
         padding-left: 26%;
@@ -1148,11 +1310,11 @@ body.loading {
         z-index: 2;
     }
 
-    .c-cursor > div div {
+    .c-cursor>div div {
         position: relative;
     }
 
-    .c-cursor > div div img {
+    .c-cursor>div div img {
         position: absolute;
         width: 100%;
         border-radius: 8px;
@@ -1162,11 +1324,31 @@ body.loading {
         animation-timing-function: linear;
     }
 
-    .c-cursor > div.--visible { opacity: 1; }
-    .c-cursor > div.--visible div img { animation-duration: 4s; }
-    .c-cursor > div.--visible div img:nth-child(1) { animation-name: roundb-1; }
-    .c-cursor > div.--visible div img:nth-child(2) { animation-name: roundb-2; }
-    .c-cursor > div.--visible div img:nth-child(3) { animation-name: roundb-3; }
-    .c-cursor > div.--visible div img:nth-child(4) { animation-name: roundb-4; }
-    .c-cursor > div.--visible div img:nth-child(5) { animation-name: roundb-5; }
+    .c-cursor>div.--visible {
+        opacity: 1;
+    }
+
+    .c-cursor>div.--visible div img {
+        animation-duration: 4s;
+    }
+
+    .c-cursor>div.--visible div img:nth-child(1) {
+        animation-name: roundb-1;
+    }
+
+    .c-cursor>div.--visible div img:nth-child(2) {
+        animation-name: roundb-2;
+    }
+
+    .c-cursor>div.--visible div img:nth-child(3) {
+        animation-name: roundb-3;
+    }
+
+    .c-cursor>div.--visible div img:nth-child(4) {
+        animation-name: roundb-4;
+    }
+
+    .c-cursor>div.--visible div img:nth-child(5) {
+        animation-name: roundb-5;
+    }
 }

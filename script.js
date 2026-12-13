@@ -161,8 +161,11 @@ var arrowBounce = gsap.to(".arrow-icon", {
 
 function animateHomepage() {
     var tl = gsap.timeline({
+        // onComplete: function () {
+        //     alert("Welcome to My Portfolio!");
+        // }
         onComplete: function () {
-            alert("Welcome to My Portfolio!");
+            welcomePopup.classList.add("active");
         }
     });
 
@@ -459,4 +462,20 @@ document.addEventListener("click", function (e) {
     document.querySelectorAll(".c-nav-social.open").forEach(function (menu) {
         if (!menu.contains(e.target)) menu.classList.remove("open");
     });
+});
+
+
+// Welcome Popup Elements
+const welcomePopup = document.getElementById("welcomePopup");
+const closeWelcome = document.getElementById("closeWelcome");
+const exploreBtn = document.getElementById("exploreBtn");
+
+// Close button
+closeWelcome.addEventListener("click", () => {
+    welcomePopup.classList.remove("active");
+});
+
+// Get Started button
+exploreBtn.addEventListener("click", () => {
+    welcomePopup.classList.remove("active");
 });

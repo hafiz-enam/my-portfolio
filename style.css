@@ -1593,38 +1593,130 @@ body.loading {
     color: #414141;
     padding: 12vh 5vw;
 }
-.c-honors__title { margin-bottom: 8vh; }
-.c-honors__title h2 { font-size: 80px; letter-spacing: -2px; color: #414141; }
-.c-honors .o-ui-arrow { stroke: rgba(65,65,65,.3); }
-.c-honors__wrap { display: flex; flex-direction: column-reverse; gap: 6vh; }
-.c-featured { text-align: left; }
-.c-featured a { text-decoration: none; }
-.c-featured p { font-size: 25px; padding-bottom: 20px; color: #414141; }
-.c-featured p:last-child { font-size: 12px; color: #a2a2a2; padding-top: 20px; }
-.c-featured img { width: 100%; border-radius: 18px; }
+
+.c-honors__title {
+    margin-bottom: 8vh;
+}
+
+.c-honors__title h2 {
+    font-size: 80px;
+    letter-spacing: -2px;
+    color: #414141;
+}
+
+.c-honors .o-ui-arrow {
+    stroke: rgba(65, 65, 65, .3);
+}
+
+.c-honors__wrap {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6vh;
+}
+
+.c-featured {
+    text-align: left;
+}
+
+.c-featured a {
+    text-decoration: none;
+}
+
+.c-featured p {
+    font-size: 25px;
+    padding-bottom: 20px;
+    color: #414141;
+}
+
+.c-featured p:last-child {
+    font-size: 12px;
+    color: #a2a2a2;
+    padding-top: 20px;
+}
+
+.c-featured img {
+    width: 100%;
+    border-radius: 18px;
+}
+
 .c-honors__list li {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 25px 0; border-bottom: 1px solid rgba(65,65,65,.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid rgba(65, 65, 65, .3);
     list-style: none;
 }
-.c-honors__list ul { padding: 0; }
-.c-honors__list li div { display: flex; width: 80%; align-items: center; gap: 4vw; }
-.c-honors__list li div p { font-size: 24px; color: #414141; }
-.c-honors__list li a {
-    width: 48px; height: 48px; background: #414141; border-radius: 40px;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+
+.c-honors__list ul {
+    padding: 0;
 }
-.c-honors__list li a img { width: 20px; transition: .4s; }
-.c-honors__list li a:hover img { transform: rotate(-45deg); }
+
+.c-honors__list li div {
+    display: flex;
+    width: 80%;
+    align-items: center;
+    gap: 4vw;
+}
+
+.c-honors__list li div p {
+    font-size: 24px;
+    color: #414141;
+}
+
+.c-honors__list li a {
+    width: 48px;
+    height: 48px;
+    background: #414141;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.c-honors__list li a img {
+    width: 20px;
+    transition: .4s;
+}
+
+.c-honors__list li a:hover img {
+    transform: rotate(-45deg);
+}
 
 @media only screen and (min-width: 768px) {
-    .c-honors { padding: 20vh 7vw 18vh; }
-    .c-honors__title { display: flex; align-items: flex-end; gap: 6vw; margin-bottom: 16vh; }
-    .c-honors__wrap { flex-direction: row; justify-content: space-between; }
-    .c-honors__wrap > div:first-child { width: 20%; }
-    .c-honors__list { width: 64%; }
-    .c-honors__list li { padding: 30px 0; }
-    .c-honors__list li div p { padding-left: 8vw; font-size: 30px; }
+    .c-honors {
+        padding: 20vh 7vw 18vh;
+    }
+
+    .c-honors__title {
+        display: flex;
+        align-items: flex-end;
+        gap: 6vw;
+        margin-bottom: 16vh;
+    }
+
+    .c-honors__wrap {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .c-honors__wrap>div:first-child {
+        width: 20%;
+    }
+
+    .c-honors__list {
+        width: 64%;
+    }
+
+    .c-honors__list li {
+        padding: 30px 0;
+    }
+
+    .c-honors__list li div p {
+        padding-left: 8vw;
+        font-size: 30px;
+    }
 }
 
 
@@ -1634,14 +1726,542 @@ body.loading {
     line-height: 1;
     font-weight: 500;
 }
+
 .c-honors .o-accent {
     font-family: "Mazius", serif;
     font-style: italic;
     color: #14CF93;
 }
+
 @media only screen and (min-width: 768px) {
-    .c-honors__title { gap: 0; }
-    .c-honors__title > span { margin-left: 18vw; margin-bottom: 12px; }
-    .c-honors__wrap > div:first-child { width: 24%; }
-    .c-honors__list li div p { font-weight: 600; }
+    .c-honors__title {
+        gap: 0;
+    }
+
+    .c-honors__title>span {
+        margin-left: 18vw;
+        margin-bottom: 12px;
+    }
+
+    .c-honors__wrap>div:first-child {
+        width: 24%;
+    }
+
+    .c-honors__list li div p {
+        font-weight: 600;
+    }
+}
+
+/* ===== Honors alignment + color fix ===== */
+
+/* Sirf Honors ka "n" hara, baqi accent grey italic */
+.c-honors .o-accent {
+    color: #a2a2a2;
+}
+
+.c-honors__title h2 .o-accent {
+    color: #14CF93;
+}
+
+/* Title nav se takra raha tha, oopar jagah di */
+.c-honors {
+    padding-top: 24vh;
+}
+
+/* List ki alignment: label ek line mein, title ek hi jagah se shuru */
+.c-honors__list li div {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    align-items: center;
+    gap: 0;
+    width: 85%;
+}
+
+.c-honors__list li .o-title-small {
+    width: auto;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+.c-honors__list li div p {
+    padding-left: 0;
+    text-align: left;
+}
+
+/* Featured text ki alignment */
+.c-featured p {
+    width: 100%;
+    line-height: 1.3;
+}
+
+.c-featured p:last-child {
+    line-height: 1.6;
+}
+
+/* ===== Featured ko list ke middle mein ===== */
+@media only screen and (min-width: 768px) {
+    .c-honors__wrap {
+        align-items: center;
+    }
+
+    .c-honors__wrap>div:first-child {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+/* ===== Phata hua page kinara: asal website jaisa ===== */
+.c-honors {
+    position: relative;
+    margin-top: 0;
+}
+
+.c-honors::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -139px;
+    width: 100%;
+    height: 140px;
+    background: url("rip-light.svg") center bottom / 100% 100% no-repeat;
+    pointer-events: none;
+    z-index: 2;
+}
+
+#work {
+    padding-bottom: 22vh;
+}
+
+/* ===== Journey ki oopar wali jagah kam ===== */
+#work {
+    padding-bottom: 16vh;
+}
+
+.c-honors {
+    padding-top: 6vh;
+}
+
+/* ===== Journey list: asal size ===== */
+.c-honors__list li div p {
+    font-size: 26px;
+    font-weight: 500;
+    overflow: hidden;
+}
+
+.c-honors__list li div p span {
+    display: block;
+}
+
+.c-honors__list li .o-title-small {
+    font-size: 11px;
+}
+
+/* ===== Journey: asal size aur space ===== */
+.c-honors {
+    padding: 14vh 5vw 18vh;
+}
+
+.c-honors__title {
+    margin-bottom: 14vh;
+}
+
+.c-honors__title h2 {
+    font-size: calc(13.51351vw - 59.59459px);
+    line-height: 95%;
+    color: #383838;
+    letter-spacing: -2px;
+}
+
+.c-honors__title>span {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.c-honors__wrap>div:first-child {
+    width: 20%;
+}
+
+.c-featured p {
+    font-size: 22px;
+    line-height: 1.25;
+}
+
+.c-featured p:last-child {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.c-honors__list {
+    width: 64%;
+}
+
+.c-honors__list li {
+    padding: 30px 0;
+}
+
+.c-honors__list li div {
+    grid-template-columns: 110px 1fr;
+}
+
+.c-honors__list li .o-title-small {
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.c-honors__list li div p {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.c-honors__list li a {
+    width: 48px;
+    height: 48px;
+}
+
+/* ===== Journey: asal position aur size ===== */
+.c-honors__title {
+    margin-bottom: 18vh;
+}
+
+.c-honors__wrap {
+    align-items: flex-start;
+}
+
+.c-honors__wrap>div:first-child {
+    width: 22%;
+    margin-top: 22vh;
+}
+
+.c-featured img {
+    width: 100%;
+    max-width: 260px;
+    border-radius: 18px;
+}
+
+.c-honors__list {
+    width: 64%;
+    margin-left: auto;
+}
+
+.c-honors__list li div {
+    grid-template-columns: 150px 1fr;
+}
+
+.c-honors__list li div p {
+    padding-left: 5vw;
+}
+
+/* ===== Rip kinara neeche, space wohi ===== */
+.c-honors::before {
+    top: -70px;
+    height: 90px;
+}
+
+.c-honors {
+    padding-top: 2vh;
+}
+
+#work {
+    padding-bottom: 12vh;
+}
+
+/* ===== Arrow oopar, About Me neeche: asal jaisa ===== */
+.c-honors__wrap>div:first-child {
+    margin-top: 0;
+}
+
+.c-honors__wrap>div:first-child>svg {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 30vh;
+}
+
+.c-featured {
+    margin-top: 0;
+}
+
+/* ===== Footer: asal file ki exact CSS ===== */
+footer {
+    width: 100%;
+    background-color: #253b39;
+    padding: 20vh 5vw 0;
+    position: relative;
+    overflow: hidden;
+}
+footer #c-circle {
+    position: absolute;
+    bottom: -68%;
+    width: 82%;
+    left: 50%;
+    transform: translate(-50%);
+}
+.c-footer { display: block; color: #fff; margin-bottom: 10vh; position: relative; z-index: 1; }
+.c-footer__title {
+    position: relative;
+    text-transform: uppercase;
+    width: 100%;
+    margin-bottom: 8vh;
+    text-align: center;
+}
+.c-footer__title h2 {
+    font-size: 94px;
+    line-height: 86%;
+    font-weight: 400;
+    color: #fff;
+}
+.c-footer__title > div:first-child {
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+    margin: 0;
+    padding: 0;
+}
+.c-footer__title .o-ui-arrow {
+    transform: none;
+    stroke: rgba(255,255,255,.8);
+}
+.c-footer__cta {
+    margin-top: 15vh;
+    margin-bottom: 8vh;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+.c-footer__cta > div { width: 50%; margin: 0; }
+.c-footer__cta > div:first-of-type { padding-right: 2%; }
+.c-footer__cta > div:last-of-type { padding-left: 2%; }
+.c-footer__cta > div a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 24px;
+    padding: 42px 0;
+    height: 100%;
+    border: 1px solid #fff;
+    border-radius: 100px;
+    width: 100%;
+    display: block;
+    text-align: center;
+    position: relative;
+}
+.c-footer__socials { padding-bottom: 8vh; position: relative; z-index: 5; }
+.c-footer__socials > div:first-child {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin: 18vh 0;
+}
+.c-footer__socials > div:first-child > div {
+    width: 21.2%;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(60%);
+    transition: .9s;
+    transition-delay: calc(var(--order) * 100ms);
+}
+.c-footer__socials > div:first-child.is-inview > div {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0);
+}
+.c-footer__socials > div:first-child > div a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    padding: 14px 0;
+    border-top: 1px solid #fff;
+    transition: .6s cubic-bezier(0,.89,.41,1);
+    position: relative;
+    overflow: hidden;
+}
+.c-footer__socials > div:first-child > div a:after {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    transform: translateY(-101%);
+    content: "";
+    background-color: #14cf93;
+    transition: .2s;
+    z-index: -1;
+}
+.c-footer__socials a p { color: #fff; text-transform: none; }
+.c-footer__socials a p:first-child { font-size: 24px; padding-bottom: 4px; }
+.c-footer__socials a p:last-child { font-size: 12px; padding-bottom: 4px; opacity: .6; }
+.c-footer__socials > div:first-child > div a:hover {
+    padding: 14px 20px;
+    border-top: 1px solid transparent;
+}
+.c-footer__socials > div:first-child > div a:hover:after { transform: translate(0); }
+.c-footer__icon {
+    width: 42px; height: 42px;
+    background: #fff; color: #253b39;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+}
+.c-footer__copy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    color: hsla(0,0%,100%,.4);
+    padding-bottom: 6vh;
+}
+.c-footer__copy a { color: inherit; }
+
+/* ===== See Projects button: asal Bestia animation ===== */
+.button--bestia {
+    font-size: 1.15rem;
+    background: none;
+    padding: 0;
+    position: relative;
+    cursor: pointer;
+}
+.button--bestia .button__bg {
+    top: 0; left: 0;
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 200px;
+    overflow: hidden;
+    transition: transform .9s cubic-bezier(0,.89,.41,1);
+}
+.button--bestia .button__bg:after,
+.button--bestia .button__bg:before {
+    content: "";
+    position: absolute;
+    background: #fff;
+}
+.button--bestia .button__bg:before {
+    width: 110%;
+    height: 0;
+    padding-bottom: 95%;
+    top: 50%; left: 50%;
+    border-radius: 200px;
+    transform: translate3d(-50%,-50%,0) scale3d(0,0,1);
+    opacity: 1;
+}
+.button--bestia:hover .button__bg:before {
+    transition: all .6s cubic-bezier(0,.89,.41,1);
+    transform: translate3d(-50%,-50%,0) scaleX(1);
+}
+.button--bestia .button__bg:after {
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0;
+    transition: opacity .6s;
+}
+.button--bestia:hover .button__bg:after {
+    opacity: 1;
+    transition-duration: .6s;
+    transition-delay: .15s;
+}
+.button--bestia > span { display: block; position: relative; z-index: 1; }
+.button--bestia:hover > span { mix-blend-mode: difference; color: #fff; }
+
+/* ===== Footer title: bilkul asal jaisa ===== */
+.c-footer__title h2 {
+    font-size: 94px !important;
+    line-height: 86% !important;
+    font-weight: 400 !important;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    text-align: center;
+    color: #fff;
+}
+.c-footer__title {
+    margin-bottom: 8vh;
+}
+.c-footer__cta {
+    margin-top: 15vh;
+}
+
+/* ===== Navbar footer par safed (pakka) ===== */
+#nav {
+    position: relative;
+    z-index: 999;
+}
+#nav.nav-light a,
+#nav.nav-light .c-nav-social__toggle {
+    color: #fff !important;
+}
+#nav.nav-light a .line,
+#nav.nav-light .line {
+    background-color: #fff !important;
+}
+
+/* ===== Scrollbar: asal website wala ===== */
+::-webkit-scrollbar { width: 0; height: 0; }
+html { scrollbar-width: none; }
+
+.c-scrollbar {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 11px;
+    height: 100%;
+    transform-origin: center right;
+    transition: transform .3s, opacity .3s;
+    opacity: 0;
+    z-index: 9999;
+}
+.c-scrollbar:hover { transform: scaleX(1.45); }
+.c-scrollbar:hover,
+body.has-scroll-dragging .c-scrollbar,
+body.has-scroll-scrolling .c-scrollbar {
+    opacity: 1;
+}
+.c-scrollbar_thumb {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #14CF93;
+    width: 7px;
+    border-radius: 10px;
+    margin: 2px;
+    cursor: -webkit-grab;
+    cursor: grab;
+}
+body.has-scroll-dragging .c-scrollbar_thumb {
+    cursor: -webkit-grabbing;
+    cursor: grabbing;
+}
+
+/* ===== Footer title: teen lines, beech mein ===== */
+.c-footer__title h2 {
+    max-width: 920px;
+    margin: 0 auto;
+    font-size: 94px !important;
+    line-height: 86% !important;
+    text-align: center;
+}
+.c-footer__title .line-parent {
+    display: block;
+    overflow: hidden;
+}
+.c-footer__title .line-child {
+    display: block;
+}
+
+/* ===== Rip navbar ke neeche rahe ===== */
+.c-honors::before {
+    z-index: 0;
+}
+#nav {
+    position: relative;
+    z-index: 9999;
+}
+
+/* ===== Footer chaaron asal icon, wohi rang ===== */
+.c-footer__icon {
+    background: #fff;
+    color: #253b39;
+}
+.c-footer__icon i {
+    font-size: 20px;
+    line-height: 1;
 }

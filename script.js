@@ -479,3 +479,144 @@ closeWelcome.addEventListener("click", () => {
 exploreBtn.addEventListener("click", () => {
     welcomePopup.classList.remove("active");
 });
+
+// ===== Journey list animation (asal website wali) =====
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.from(".c-honors__list p > span", {
+    scrollTrigger: {
+        trigger: ".c-honors__list",
+        start: "top 80%"
+    },
+    y: "100%",
+    duration: 1.2,
+    stagger: 0.1,
+    ease: "power3.out"
+});
+
+gsap.from(".c-honors__list li a", {
+    scrollTrigger: {
+        trigger: ".c-honors__list",
+        start: "top 80%"
+    },
+    x: "-90%",
+    opacity: 0,
+    duration: 1.2,
+    stagger: 0.1,
+    ease: "power3.out"
+});
+
+// Gola scroll ke saath (asal: scrub, y -70%)
+gsap.from("#c-circle", {
+    scrollTrigger: {
+        trigger: "footer",
+        start: "top bottom",
+        end: "bottom bottom",
+        scrub: true
+    },
+    y: "-70%",
+    ease: "none"
+});
+
+// Title lines neeche se
+gsap.from(".c-footer__title .line-child", {
+    scrollTrigger: { trigger: ".c-footer", start: "top 75%" },
+    y: "110%",
+    duration: 1.2,
+    stagger: 0.12,
+    ease: "power3.out"
+});
+
+// Social links: sirf ek dafa animate
+ScrollTrigger.create({
+    trigger: ".c-footer__socials",
+    start: "top 85%",
+    once: true,
+    onEnter: () => document.querySelector(".c-footer__socials > div:first-child").classList.add("is-inview")
+});
+
+// ===== Navbar sirf footer par safed =====
+const navBar = document.querySelector("#nav");
+const footerEl = document.querySelector("footer");
+
+function checkNavColor() {
+    if (!navBar || !footerEl) return;
+    const footerTop = footerEl.getBoundingClientRect().top;
+    navBar.classList.toggle("nav-light", footerTop <= 80);
+}
+
+window.addEventListener("scroll", checkNavColor, { passive: true });
+checkNavColor();
+
+// ===== Smooth scroll (asal website jaisa) =====
+const lenis = new Lenis({
+    duration: 1.2,
+    smoothWheel: true
+});
+
+lenis.on("scroll", ScrollTrigger.update);
+
+gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+});
+gsap.ticker.lagSmoothing(0);
+
+// ===== Custom scrollbar: asal website wala =====
+(function () {
+    const bar = document.getElementById("customScrollbar");
+    const thumb = document.getElementById("customThumb");
+    if (!bar || !thumb) return;
+
+    let hideTimer;
+    let dragging = false;
+    let startY = 0;
+    let startScroll = 0;
+
+    function updateThumb() {
+        const doc = document.documentElement;
+        const scrollable = doc.scrollHeight - window.innerHeight;
+        const ratio = window.innerHeight / doc.scrollHeight;
+        const thumbHeight = Math.max(window.innerHeight * ratio, 40);
+        const maxTop = window.innerHeight - thumbHeight - 4;
+        const top = scrollable > 0 ? (window.scrollY / scrollable) * maxTop : 0;
+        thumb.style.height = thumbHeight + "px";
+        thumb.style.transform = "translateY(" + top + "px)";
+    }
+
+    function showBar() {
+        document.body.classList.add("has-scroll-scrolling");
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+            if (!dragging) document.body.classList.remove("has-scroll-scrolling");
+        }, 800);
+    }
+
+    window.addEventListener("scroll", () => { updateThumb(); showBar(); }, { passive: true });
+    window.addEventListener("resize", updateThumb);
+    updateThumb();
+
+    thumb.addEventListener("mousedown", (e) => {
+        dragging = true;
+        startY = e.clientY;
+        startScroll = window.scrollY;
+        document.body.classList.add("has-scroll-dragging");
+        e.preventDefault();
+    });
+
+    window.addEventListener("mousemove", (e) => {
+        if (!dragging) return;
+        const doc = document.documentElement;
+        const scrollable = doc.scrollHeight - window.innerHeight;
+        const ratio = window.innerHeight / doc.scrollHeight;
+        const thumbHeight = Math.max(window.innerHeight * ratio, 40);
+        const maxTop = window.innerHeight - thumbHeight - 4;
+        const delta = e.clientY - startY;
+        window.scrollTo(0, startScroll + (delta / maxTop) * scrollable);
+    });
+
+    window.addEventListener("mouseup", () => {
+        dragging = false;
+        document.body.classList.remove("has-scroll-dragging");
+        showBar();
+    });
+})();

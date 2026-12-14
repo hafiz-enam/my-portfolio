@@ -1,11 +1,3 @@
-// var tl = gsap.timeline();
-
-// tl.to("#fs", {
-//     height: 0,
-//     duration: 2,
-//     ease: "expo.easeinOut"
-// })
-
 gsap.registerPlugin(DrawSVGPlugin);
 
 if ("scrollRestoration" in history) {
@@ -108,26 +100,6 @@ function loaderAnimation() {
         .fromTo("#dot_path", { drawSVG: 0 }, { drawSVG: "100%", duration: .3, ease: "power1.out" });
 }
 
-// .to("#green", {
-//     // height: "0%",
-//     top: 0,
-//     y: "-100%",
-//     duration: 1.2,
-//     delay: -.3,
-//     ease: Circ.easeinOut,
-//     onComplete: function () {
-//         // alert("Hey");
-//         animateHomepage();
-//     }
-// }, "-=0.6")
-// .to("#home", {
-//     y: "0%",
-//     duration: 1,
-//     ease: "power1.inOut",
-// }, "<")
-// .set("body", {
-//     overflow: "auto,",
-// })
 function updateTime() {
     let now = new Date();
     let time = now.toLocaleTimeString('en-US', {
@@ -141,15 +113,6 @@ function updateTime() {
 }
 
 setInterval(updateTime, 1000);
-
-
-// gsap.to(".arrow-icon", {
-//     y: 10,
-//     duration: 2,
-//     repeat: -1,
-//     yoyo: true,
-//     ease: "power1.inOut"
-// });
 
 var arrowBounce = gsap.to(".arrow-icon", {
     y: "0.8vw",

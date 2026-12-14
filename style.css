@@ -30,20 +30,6 @@
     box-sizing: border-box;
 }
 
-/* html,
-body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-}
-
-#main {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-} */
-
 html,
 body {
     width: 100%;
@@ -138,12 +124,6 @@ body.loading {
     z-index: 999;
     background-color: #14CF93;
 }
-
-/* #fs {
-    width: 100%;
-    height: 100%;
-    background-color: rgb(31, 31, 31);
-} */
 
 .reveal .parent {
     display: block;
@@ -290,16 +270,6 @@ body.loading {
     padding: 0;
 }
 
-.green-visual {
-    color: #14CF93;
-    font-family: 'Mazius', serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: 11vw;
-    margin-right: 3vw;
-    margin-left: 0;
-}
-
 .row-inner {
     position: relative;
     display: flex;
@@ -352,15 +322,6 @@ body.loading {
 .row-inner h1 .parent {
     margin-left: -0.1em;
 }
-
-/* .row-inner .arrow-icon {
-    cursor: pointer;
-    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-}
-
-.row-inner .arrow-icon:hover {
-    transform: scale(1.2);
-} */
 
 .row-inner .arrow-icon {
     cursor: pointer;
@@ -416,65 +377,6 @@ body.loading {
     font-style: italic;
 }
 
-/* #imgright .imgcntnr:hover {
-    filter: grayscale(0);
-}
-
-#imgright .imgcntnr:nth-child(1) {
-    transform: translate(-46%, -12%) rotate(-10deg);
-    background-image: url(https://images.unsplash.com/photo-1796361868759-0f1162d3979e?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
-    background-size: cover;
-    background-position: center;
-}
-
-#imgright .imgcntnr:nth-child(2) {
-    transform: translate(-12%, 0%) rotate(-6deg);
-    background-image: url(https://images.unsplash.com/photo-1796637459251-f06a1c6490c8?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
-    background-size: cover;
-    background-position: center;
-}
-
-#imgright .imgcntnr:nth-child(3) {
-    transform: translate(20%, 12%) rotate(0deg);
-    background-image: url(https://images.unsplash.com/photo-1796406067133-ab25b3efcc13?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
-    background-size: cover;
-    background-position: center;
-} */
-
-/* Base: har card apni jagah par (original positions)
-#imgright .imgcntnr {
-    transition: filter 0.8s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: 0s;
-}
-
-#imgright .imgcntnr:nth-child(1) {
-    transform: translate(-40%, -8%) rotate(-20deg);
-}
-
-#imgright .imgcntnr:nth-child(2) {
-    transform: translate(-15%, 0%) rotate(-15deg);
-}
-
-#imgright .imgcntnr:nth-child(3) {
-    transform: translate(20%, 10%) rotate(-5deg);
-} */
-
-/* Hover: sirf usi card ka color wapis + thori sa rotate
-#imgright .imgcntnr:hover {
-    filter: grayscale(0);
-}
-
-#imgright .imgcntnr:nth-child(1):hover {
-    transform: translate(-40%, -8%) rotate(-15deg);
-}
-
-#imgright .imgcntnr:nth-child(2):hover {
-    transform: translate(-15%, 0%) rotate(-10deg);
-}
-
-#imgright .imgcntnr:nth-child(3):hover {
-    transform: translate(20%, 10%) rotate(0deg);
-} */
 
 #imgright {
     position: relative;
@@ -1150,7 +1052,7 @@ body.loading {
 }
 
 /* ===== Hover par background colour wala layer ===== */
-#work {
+/* #work { agr error aya tu use krna h
     isolation: isolate;
 }
 
@@ -1176,7 +1078,7 @@ body.loading {
 
 .c-work-bg.--transparent::before {
     opacity: 0;
-}
+} */
 
 /* ===== Hover preview cursor (sirf desktop) ===== */
 .c-cursor {

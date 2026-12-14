@@ -1586,3 +1586,62 @@ body.loading {
         font-size: 13px;
     }
 }
+
+/* ===== Honors section (original colors) ===== */
+.c-honors {
+    background-color: #FCFAF8;
+    color: #414141;
+    padding: 12vh 5vw;
+}
+.c-honors__title { margin-bottom: 8vh; }
+.c-honors__title h2 { font-size: 80px; letter-spacing: -2px; color: #414141; }
+.c-honors .o-ui-arrow { stroke: rgba(65,65,65,.3); }
+.c-honors__wrap { display: flex; flex-direction: column-reverse; gap: 6vh; }
+.c-featured { text-align: left; }
+.c-featured a { text-decoration: none; }
+.c-featured p { font-size: 25px; padding-bottom: 20px; color: #414141; }
+.c-featured p:last-child { font-size: 12px; color: #a2a2a2; padding-top: 20px; }
+.c-featured img { width: 100%; border-radius: 18px; }
+.c-honors__list li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 25px 0; border-bottom: 1px solid rgba(65,65,65,.3);
+    list-style: none;
+}
+.c-honors__list ul { padding: 0; }
+.c-honors__list li div { display: flex; width: 80%; align-items: center; gap: 4vw; }
+.c-honors__list li div p { font-size: 24px; color: #414141; }
+.c-honors__list li a {
+    width: 48px; height: 48px; background: #414141; border-radius: 40px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.c-honors__list li a img { width: 20px; transition: .4s; }
+.c-honors__list li a:hover img { transform: rotate(-45deg); }
+
+@media only screen and (min-width: 768px) {
+    .c-honors { padding: 20vh 7vw 18vh; }
+    .c-honors__title { display: flex; align-items: flex-end; gap: 6vw; margin-bottom: 16vh; }
+    .c-honors__wrap { flex-direction: row; justify-content: space-between; }
+    .c-honors__wrap > div:first-child { width: 20%; }
+    .c-honors__list { width: 64%; }
+    .c-honors__list li { padding: 30px 0; }
+    .c-honors__list li div p { padding-left: 8vw; font-size: 30px; }
+}
+
+
+/* ===== Honors fix: original jaisa ===== */
+.c-honors__title h2 {
+    font-size: 8.5vw;
+    line-height: 1;
+    font-weight: 500;
+}
+.c-honors .o-accent {
+    font-family: "Mazius", serif;
+    font-style: italic;
+    color: #14CF93;
+}
+@media only screen and (min-width: 768px) {
+    .c-honors__title { gap: 0; }
+    .c-honors__title > span { margin-left: 18vw; margin-bottom: 12px; }
+    .c-honors__wrap > div:first-child { width: 24%; }
+    .c-honors__list li div p { font-weight: 600; }
+}

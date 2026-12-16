@@ -583,3 +583,11 @@ gsap.ticker.lagSmoothing(0);
         showBar();
     });
 })();
+
+document.querySelector(".c-footer-credit").addEventListener("click", () => {
+    document.querySelector(".c-credits").classList.toggle("--visible");
+});
+
+document.querySelector(".c-credits > div:last-child").addEventListener("click", () => {
+    document.querySelector(".c-credits").classList.toggle("--visible");
+});
